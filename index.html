@@ -3382,20 +3382,20 @@ function checkSubscriptionNotifications(){
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ renderSubscriptions(); checkNotifications(); } });
 
 /* ================= 50 / 30 / 20 ================= */
-const NEEDS_DEFAULT = ['Transport','Food/Groceries','Utilities','Phone/Internet','Medical/Health','Education','Debt Payment','Charity','Other'];
-const WANTS_DEFAULT = ['Entertainment','Clothing','Cosmetics','Sweets','Sport'];
+const NEEDS_DEFAULT = ['Transport','Food/Groceries','Utilities','Phone/Internet','Medical/Health'];
+const WANTS_DEFAULT = ['Cosmetics','Other','Sport','Education','Entertainment','Clothing','Sweets','Charity','Debt Payment'];
 function bucketOf(cat){
-  const b = state.budgetMap && state.budgetMap[cat];
-  if(b==='needs' || b==='wants' || b==='savings') return b;
   if(cat==='Savings') return 'savings';
-  return WANTS_DEFAULT.includes(cat) ? 'wants' : 'needs';
+  if(NEEDS_DEFAULT.includes(cat)) return 'needs';
+  if(WANTS_DEFAULT.includes(cat)) return 'wants';
+  const b = state.budgetMap && state.budgetMap[cat];
+  return (b==='needs' || b==='wants' || b==='savings') ? b : 'needs';
 }
 function ruleHtml(year, monthIdx){
   const income = salaryFor(year,monthIdx) + periodIncomeTotal(year,monthIdx);
   if(!(income>0)) return `<div class="empty-note">${t('ruleNoIncome')}</div>`;
-  let needs=0, wants=0;
-  expensesForPeriod(year,monthIdx).forEach(e=>{ const b=bucketOf(e.category); if(b==='needs') needs+=parseFloat(e.amount); else if(b==='wants') wants+=parseFloat(e.amount); });
-  const savings = income - needs - wants;
+  let needs=0, wants=0, savings=0;
+  expensesForPeriod(year,monthIdx).forEach(e=>{ const b=bucketOf(e.category); const v=parseFloat(e.amount); if(b==='needs') needs+=v; else if(b==='wants') wants+=v; else savings+=v; });
   return [['needs',50,needs,false],['wants',30,wants,false],['savings',20,savings,true]].map(([k,pct,actual,isSave])=>{
     const target = income*pct/100, ok = isSave ? actual>=target : actual<=target;
     const fill = Math.max(0, Math.min(100, actual/target*100));
@@ -3404,7 +3404,7 @@ function ruleHtml(year, monthIdx){
 }
 function renderRuleEditor(){
   const el = document.getElementById('ruleEditor');
-  el.innerHTML = CATEGORY_KEYS.map(k=>`<div class="rule-edit-row"><span>${escapeHtml(categoryLabel(k))}</span><select data-cat="${escapeHtml(k)}">${['needs','wants','savings'].map(b=>`<option value="${b}"${bucketOf(k)===b?' selected':''}>${t('rule_'+b)}</option>`).join('')}</select></div>`).join('');
+  el.innerHTML = CATEGORY_KEYS.filter(k=>k!=='Savings' && !NEEDS_DEFAULT.includes(k) && !WANTS_DEFAULT.includes(k)).map(k=>`<div class="rule-edit-row"><span>${escapeHtml(categoryLabel(k))}</span><select data-cat="${escapeHtml(k)}">${['needs','wants','savings'].map(b=>`<option value="${b}"${bucketOf(k)===b?' selected':''}>${t('rule_'+b)}</option>`).join('')}</select></div>`).join('');
   el.querySelectorAll('select').forEach(sel=>sel.addEventListener('change', ()=>{
     state.budgetMap[sel.dataset.cat] = sel.value; LedgerLocal.set('budgetMap', JSON.stringify(state.budgetMap)); render();
   }));
@@ -4295,4 +4295,5 @@ loadState().then(()=>{ try{ resumeDrive(); }catch(e){ console.error(e); } });
 </script>
 </body>
 </html>
+
 
