@@ -294,6 +294,17 @@
 
   .trend-wrap[data-coll="compare"]{ display:none !important; }
   .trend-wrap{ margin: 6px 20px 4px; background: var(--card); border-radius: 10px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
+  .trend-wrap.trend-dark{ background:var(--ink); color:var(--card); border-radius:16px; padding:16px 14px 12px; margin:6px 14px 6px; box-shadow:0 4px 16px rgba(27,42,68,.18); }
+  .tr-label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#B9C2D2; }
+  .tr-big{ font-size:34px; font-weight:700; line-height:1.05; letter-spacing:-.02em; margin-top:2px; color:var(--card); }
+  .tr-delta{ font-size:12px; margin-top:3px; color:#B9C2D2; min-height:16px; }
+  .tr-delta.up{ color:#E4A3A3; } .tr-delta.down{ color:#8FD1A6; } .tr-delta.flat{ color:#B9C2D2; }
+  .tr-legend{ display:flex; gap:16px; justify-content:flex-end; margin-top:6px; font-size:12px; color:#DDE3EC; }
+  .tr-legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .tr-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; border:2px solid currentColor; }
+  .tr-dot.spent{ color:#D98A8A; } .tr-dot.budget{ color:#7E9BD6; }
+  .tr-chart{ position:relative; margin-top:4px; }
+  .tr-tip{ position:absolute; transform:translate(-50%,-100%); background:#fff; color:#1B2A44; border-radius:10px; padding:7px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.45; box-shadow:0 6px 18px rgba(0,0,0,.28); pointer-events:none; white-space:nowrap; z-index:3; }
   .trend-title{ font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-soft); margin-bottom:6px; }
   .trend-legend{ display:flex; gap:14px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-soft); margin-top:4px; }
   .legend-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-inline-end:4px; vertical-align:middle; }
@@ -734,12 +745,17 @@
 <div class="cat-cards" id="catCards" data-tab="home"></div>
 <div class="qt-row" id="qtRow" data-tab="home"></div>
 
-<div class="trend-wrap" data-tab="home">
-  <div class="trend-title"><span data-i18n="spendPerPeriod">Spend per pay period —</span> <span id="trendYear"></span></div>
-  <svg id="trendSvg" width="100%" height="90" viewBox="0 0 320 90" preserveAspectRatio="none"></svg>
-  <div class="trend-legend">
-    <span><span class="legend-dot" style="background:var(--brass)"></span><span data-i18n="spent">Spent</span></span>
-    <span><span class="legend-dash"></span><span data-i18n="budgetVaries">Budget (varies per period)</span></span>
+<div class="trend-wrap trend-dark" data-tab="home">
+  <div class="tr-label"><span data-i18n="avgSpendPerPeriod">Avg. spend per pay period</span> <span id="trendYear"></span></div>
+  <div class="tr-big mono" id="trAvg">—</div>
+  <div class="tr-delta" id="trDelta"></div>
+  <div class="tr-legend">
+    <span><i class="tr-dot spent"></i><span data-i18n="spent">Spent</span></span>
+    <span><i class="tr-dot budget"></i><span data-i18n="budgetShort">Budget</span></span>
+  </div>
+  <div class="tr-chart">
+    <svg id="trendSvg" width="100%" height="164" viewBox="0 0 320 164" preserveAspectRatio="none"></svg>
+    <div class="tr-tip" id="trTip" hidden></div>
   </div>
 </div>
 
@@ -1109,7 +1125,7 @@ const translations = {
     notifBlocked: "Blocked in browser settings — enable notifications for this site to use reminders.",
     installApp: "Install this app", install: "Install",
     iosInstall: 'To install: tap the Share icon, then "Add to Home Screen".',
-    spendPerPeriod: "Spend per pay period —", spent: "Spent", budget: "Budget",
+    spendPerPeriod: "Spend per pay period —", avgSpendPerPeriod: "Avg. spend per pay period", budgetShort: "Budget", trMore: (v)=>`${v} more than the last period`, trLess: (v)=>`${v} less than the last period`, trFlat: "About the same as the last period", trSpentTip: "Spent", trBudgetTip: "Budget", spent: "Spent", budget: "Budget",
     thisPayPeriod: "This pay period", egpLeftToSpend: "EGP left to spend", egpOverBudget: "EGP over budget", spentOf: (s,b)=>`spent ${s} of ${b}`, ofBudgetUsed: (p)=>`${p}% of this period's budget used`, leftAmt: (a)=>`EGP ${a} left`, overAmt: (a)=>`EGP ${a} over budget`, pctUsed: (p)=>`${p}% used`, budgetVaries: "Budget (varies per period)", ofBudgetWord: "of", monthNamesShort: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
     payPeriods: "Pay periods", loading: "Loading ledger…",
     yearTotalSpent: "Year total spent",
@@ -1190,7 +1206,7 @@ const translations = {
     notifBlocked: "محظورة من إعدادات المتصفح — فعّل الإشعارات لهذا الموقع لاستخدام التذكيرات.",
     installApp: "تثبيت التطبيق", install: "تثبيت",
     iosInstall: 'للتثبيت: اضغط على أيقونة المشاركة، ثم "إضافة إلى الشاشة الرئيسية".',
-    spendPerPeriod: "الإنفاق لكل فترة راتب —", spent: "المصروف", budget: "الميزانية",
+    spendPerPeriod: "الإنفاق لكل فترة راتب —", avgSpendPerPeriod: "متوسط الإنفاق لكل فترة راتب", budgetShort: "الميزانية", trMore: (v)=>`${v} أكتر من الفترة السابقة`, trLess: (v)=>`${v} أقل من الفترة السابقة`, trFlat: "تقريبًا زي الفترة السابقة", trSpentTip: "الصرف", trBudgetTip: "الميزانية", spent: "المصروف", budget: "الميزانية",
     thisPayPeriod: "فترة الراتب الحالية", egpLeftToSpend: "جنيه فاضل للصرف", egpOverBudget: "جنيه زيادة عن الميزانية", spentOf: (s,b)=>`صرفتي ${s} من ${b}`, ofBudgetUsed: (p)=>`استخدمتي ${p}% من ميزانية الفترة دي`, leftAmt: (a)=>`فاضل ${a} جنيه`, overAmt: (a)=>`${a} جنيه زيادة عن الميزانية`, pctUsed: (p)=>`اتصرف ${p}%`, budgetVaries: "الميزانية (بتتغير كل فترة)", ofBudgetWord: "من", monthNamesShort: ["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"],
     payPeriods: "فترات الراتب", loading: "جاري تحميل الدفتر…",
     yearTotalSpent: "إجمالي الإنفاق السنوي",
@@ -1815,55 +1831,70 @@ document.getElementById('saveGoal').addEventListener('click', async ()=>{
 function renderTrend(){
   document.getElementById('trendYear').textContent = fyLabel(state.year);
   const svg = document.getElementById('trendSvg');
-  const W=320, H=150, padX=16, top=26, bot=52;
+  const W=320, H=164, padL=32, padR=8, top=12, bot=26;
   svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('height', String(H));
   const spentArr=[], budgetArr=[], months=[];
   for(let i=0;i<12;i++){ const p=fyPeriod(state.year,i); spentArr.push(periodExpenseTotal(p.year,p.monthIdx)); budgetArr.push(periodBaseBudget(p.year,p.monthIdx)); months.push((translations[state.lang]||translations.en).monthNamesShort[p.monthIdx]); }
   const maxV = Math.max(1, ...spentArr, ...budgetArr);
-  const stepX = (W-2*padX)/11;
-  const X = i=>padX+i*stepX, Y = v=>H-bot-(v/maxV)*(H-top-bot);
-  const path = arr => arr.map((v,i)=>(i===0?'M':'L')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
-  const kf = v=>{ if(v>=1000){ const k=v/1000; return (k>=100 ? String(Math.round(k)) : k.toFixed(1)).replace(/\.0$/,'')+'k'; } return String(Math.round(v)); };
-  /* spent labels sit on the points; each one is placed where it does not touch another label */
-  const placed = [];
-  const box = (x,y,txt)=>{ const w=txt.length*5.4; return {x0:x-w/2, x1:x+w/2, y0:y-9, y1:y+2}; };
-  const hit = (a,c)=>!(a.x1<c.x0||c.x1<a.x0||a.y1<c.y0||c.y1<a.y0);
-  let labels = '';
-  for(let i=0;i<12;i++){
-    const v = spentArr[i]; if(!(v>0)) continue;
-    const pv = i>0 ? spentArr[i-1] : null, nx = i<11 ? spentArr[i+1] : null;
-    let pref;
-    if(pv===null) pref = nx>v ? 'below' : 'above';
-    else if(nx===null) pref = pv>v ? 'below' : 'above';
-    else if(v>=pv && v>=nx) pref = 'above';
-    else if(v<=pv && v<=nx) pref = 'below';
-    else pref = nx>v ? 'above' : 'below';
-    const txt = kf(v);
-    for(const side of [pref, pref==='above'?'below':'above']){
-      const y = side==='above' ? Y(v)-6 : Y(v)+13, bx = box(X(i), y, txt);
-      if(placed.some(c=>hit(bx,c))) continue;
-      placed.push(bx);
-      const common = `x="${X(i).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" font-family="JetBrains Mono,monospace"`;
-      labels += `<text ${common} fill="none" style="stroke:var(--card);stroke-width:3px;stroke-linejoin:round">${txt}</text><text ${common} fill="#A87B3F">${txt}</text>`;
-      break;
-    }
+  const stepX=(W-padL-padR)/11;
+  const X=i=>padL+i*stepX, Y=v=>H-bot-(v/maxV)*(H-top-bot);
+  const kf=v=>{ if(v>=1000){ const k=v/1000; return (k>=100?String(Math.round(k)):k.toFixed(1)).replace(/\.0$/,'')+'k'; } return String(Math.round(v)); };
+  const path=arr=>arr.map((v,i)=>(i===0?'M':'L')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+  const withSpend = spentArr.filter(v=>v>0);
+  const avg = withSpend.length ? withSpend.reduce((a,b)=>a+b,0)/withSpend.length : 0;
+  const avgEl = document.getElementById('trAvg'); if(avgEl) avgEl.textContent = 'EGP ' + fmtWhole(avg);
+  const cur = currentPeriod(); let idx=-1;
+  for(let i=0;i<12;i++){ const pp=fyPeriod(state.year,i); if(pp.year===cur.year && pp.monthIdx===cur.monthIdx){ idx=i; break; } }
+  const dEl = document.getElementById('trDelta');
+  if(dEl){
+    if(idx>0){ const diff = spentArr[idx]-spentArr[idx-1];
+      if(Math.abs(diff)<1){ dEl.className='tr-delta flat'; dEl.textContent=t('trFlat'); }
+      else if(diff>0){ dEl.className='tr-delta up'; dEl.textContent='▲ '+t('trMore', fmtWhole(diff)); }
+      else { dEl.className='tr-delta down'; dEl.textContent='▼ '+t('trLess', fmtWhole(Math.abs(diff))); }
+    } else { dEl.className='tr-delta flat'; dEl.textContent=''; }
   }
-  /* month number + budget amount in two quiet rows under the chart (no overlap possible) */
-  const rowM = H-24, rowB = H-10;
-  let rows = '';
-  for(let i=0;i<12;i++){
-    rows += `<text x="${X(i).toFixed(1)}" y="${rowM}" text-anchor="middle" font-size="7.5" style="fill:var(--ink-soft)" opacity="0.65" font-family="JetBrains Mono,monospace">${months[i]}</text>`;
-    rows += `<text x="${X(i).toFixed(1)}" y="${rowB}" text-anchor="middle" font-size="7.5" style="fill:var(--ink-soft)" font-family="JetBrains Mono,monospace">${kf(budgetArr[i])}</text>`;
+  let grid='';
+  for(let g=0; g<=4; g++){
+    const v = maxV*(g/4), y=Y(v);
+    grid += `<line x1="${(padL-6).toFixed(1)}" x2="${(W-padR).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#5A6785" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.8"/>`;
+    grid += `<text x="${(padL-9).toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="7.5" fill="#9AA6BC" font-family="JetBrains Mono,monospace">${kf(v)}</text>`;
   }
+  let monthsTxt='';
+  for(let i=0;i<12;i++){ monthsTxt += `<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="7" fill="#9AA6BC" font-family="JetBrains Mono,monospace">${months[i]}</text>`; }
+  const dots = (arr,col)=>arr.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.7" fill="#1B2A44" stroke="${col}" stroke-width="1.7"/>`).join('');
   svg.innerHTML = `
-    <path d="${path(budgetArr)}" fill="none" stroke="#4A5A73" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6"/>
-    <path d="${path(spentArr)}" fill="none" stroke="#A87B3F" stroke-width="2.2"/>
-    ${spentArr.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.4" fill="#A87B3F"/>`).join('')}
-    ${labels}
-    <line x1="${padX-8}" x2="${W-padX+8}" y1="${H-36}" y2="${H-36}" style="stroke:var(--paper-line)" stroke-width="0.8"/>
-    ${rows}`;
+    ${grid}
+    <path d="${path(budgetArr)}" fill="none" stroke="#7E9BD6" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="${path(spentArr)}" fill="none" stroke="#D98A8A" stroke-width="2.1" stroke-linejoin="round"/>
+    ${dots(budgetArr,'#7E9BD6')}${dots(spentArr,'#D98A8A')}
+    <line id="trCross" x1="0" x2="0" y1="${top}" y2="${H-bot}" stroke="#8FA6D8" stroke-width="1" opacity="0"/>
+    ${monthsTxt}`;
+  svg.__d = {spentArr, budgetArr, months, X, Y, stepX, W, H, padL};
+  if(!svg.__bound){
+    svg.__bound = true;
+    const show = (ev)=>{
+      const d = svg.__d, tip = document.getElementById('trTip'), cross = document.getElementById('trCross');
+      const r = svg.getBoundingClientRect();
+      const clientX = ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX;
+      const xin = (clientX - r.left) / r.width * d.W;
+      let i = Math.round((xin - d.padL)/d.stepX); i = Math.max(0, Math.min(11, i));
+      if(cross){ cross.setAttribute('x1', d.X(i).toFixed(1)); cross.setAttribute('x2', d.X(i).toFixed(1)); cross.setAttribute('opacity','0.75'); }
+      if(!tip) return;
+      tip.hidden = false;
+      tip.innerHTML = `<b>${d.months[i]}</b><br>${t('trSpentTip')}: ${fmtWhole(d.spentArr[i])}<br>${t('trBudgetTip')}: ${fmtWhole(d.budgetArr[i])}`;
+      const cx = d.X(i) * (r.width / d.W);
+      tip.style.left = Math.max(46, Math.min(r.width-46, cx)) + 'px';
+      const topV = Math.max(d.spentArr[i], d.budgetArr[i]);
+      tip.style.top = Math.max(30, d.Y(topV) * (r.height / d.H) - 6) + 'px';
+    };
+    const hide = ()=>{ const tip=document.getElementById('trTip'); if(tip) tip.hidden = true; const cross=document.getElementById('trCross'); if(cross) cross.setAttribute('opacity','0'); };
+    svg.addEventListener('pointermove', show);
+    svg.addEventListener('pointerdown', show);
+    svg.addEventListener('pointerleave', hide);
+    svg.addEventListener('pointerup', hide);
+    svg.addEventListener('pointercancel', hide);
+  }
 }
-
 /* ---------------- Export ---------------- */
 function downloadBlob(content, filename, type){
   const blob = new Blob([content], {type});
