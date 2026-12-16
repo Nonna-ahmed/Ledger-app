@@ -294,17 +294,17 @@
 
   .trend-wrap[data-coll="compare"]{ display:none !important; }
   .trend-wrap{ margin: 6px 20px 4px; background: var(--card); border-radius: 10px; padding: 14px 14px 8px; box-shadow: var(--shadow); }
-  .trend-wrap.trend-dark{ background:var(--ink); color:var(--card); border-radius:16px; padding:16px 14px 12px; margin:6px 14px 6px; box-shadow:0 4px 16px rgba(27,42,68,.18); }
-  .tr-label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#C6BFAF; }
-  .tr-big{ font-size:34px; font-weight:700; line-height:1.05; letter-spacing:-.02em; margin-top:2px; color:var(--card); }
-  .tr-delta{ font-size:12px; margin-top:3px; color:#C6BFAF; min-height:16px; }
-  .tr-delta.up{ color:#C97B7B; } .tr-delta.down{ color:#9FC3AE; } .tr-delta.flat{ color:#C6BFAF; }
-  .tr-legend{ display:flex; gap:16px; justify-content:flex-end; margin-top:6px; font-size:12px; color:#EDEAE4; }
+  .trend-wrap.trend-dark{ background:var(--card); color:var(--ink); border:1px solid var(--paper-line); border-radius:14px; padding:16px 14px 12px; margin:6px 14px 6px; box-shadow:var(--shadow); }
+  .tr-label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
+  .tr-big{ font-size:34px; font-weight:700; line-height:1.05; letter-spacing:-.02em; margin-top:2px; color:var(--ink); }
+  .tr-delta{ font-size:12px; margin-top:3px; color:var(--ink-soft); min-height:16px; }
+  .tr-delta.up{ color:var(--red); } .tr-delta.down{ color:var(--green); } .tr-delta.flat{ color:var(--ink-soft); }
+  .tr-legend{ display:flex; gap:16px; justify-content:flex-end; margin-top:6px; font-size:12px; color:var(--ink); }
   .tr-legend span{ display:inline-flex; align-items:center; gap:6px; }
   .tr-dot{ width:9px; height:9px; border-radius:50%; display:inline-block; border:2px solid currentColor; }
-  .tr-dot.spent{ color:#C9A876; } .tr-dot.budget{ color:#9FC3AE; }
+  .tr-dot.spent{ color:#A87B3F; } .tr-dot.budget{ color:#3F6B4F; }
   .tr-chart{ position:relative; margin-top:4px; }
-  .tr-tip{ position:absolute; transform:translate(-50%,-100%); background:#F5F3EE; color:#1B2A44; border-radius:10px; padding:7px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.45; box-shadow:0 6px 18px rgba(0,0,0,.28); pointer-events:none; white-space:nowrap; z-index:3; }
+  .tr-tip{ position:absolute; transform:translate(-50%,-100%); background:var(--ink); color:var(--card); border-radius:10px; padding:7px 10px; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.45; box-shadow:0 6px 18px rgba(0,0,0,.28); pointer-events:none; white-space:nowrap; z-index:3; }
   .trend-title{ font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ink-soft); margin-bottom:6px; }
   .trend-legend{ display:flex; gap:14px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ink-soft); margin-top:4px; }
   .legend-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-inline-end:4px; vertical-align:middle; }
@@ -1856,18 +1856,18 @@ function renderTrend(){
   let grid='';
   for(let g=0; g<=4; g++){
     const v = maxV*(g/4), y=Y(v);
-    grid += `<line x1="${(padL-6).toFixed(1)}" x2="${(W-padR).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#C6BFAF" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.22"/>`;
-    grid += `<text x="${(padL-9).toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="7.5" fill="#C6BFAF" font-family="JetBrains Mono,monospace">${kf(v)}</text>`;
+    grid += `<line x1="${(padL-6).toFixed(1)}" x2="${(W-padR).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#D8D2C4" stroke-width="0.8" stroke-dasharray="3 4" opacity="1"/>`;
+    grid += `<text x="${(padL-9).toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="7.5" fill="#4A5A73" font-family="JetBrains Mono,monospace">${kf(v)}</text>`;
   }
   let monthsTxt='';
-  for(let i=0;i<12;i++){ monthsTxt += `<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="7" fill="#C6BFAF" font-family="JetBrains Mono,monospace">${months[i]}</text>`; }
-  const dots = (arr,col)=>arr.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.7" fill="#1B2A44" stroke="${col}" stroke-width="1.7"/>`).join('');
+  for(let i=0;i<12;i++){ monthsTxt += `<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="7" fill="#4A5A73" font-family="JetBrains Mono,monospace">${months[i]}</text>`; }
+  const dots = (arr,col)=>arr.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.7" fill="#F5F3EE" stroke="${col}" stroke-width="1.7"/>`).join('');
   svg.innerHTML = `
     ${grid}
-    <path d="${path(budgetArr)}" fill="none" stroke="#9FC3AE" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="${path(spentArr)}" fill="none" stroke="#C9A876" stroke-width="2.1" stroke-linejoin="round"/>
-    ${dots(budgetArr,'#9FC3AE')}${dots(spentArr,'#C9A876')}
-    <line id="trCross" x1="0" x2="0" y1="${top}" y2="${H-bot}" stroke="#C9A876" stroke-width="1" opacity="0"/>
+    <path d="${path(budgetArr)}" fill="none" stroke="#3F6B4F" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="${path(spentArr)}" fill="none" stroke="#A87B3F" stroke-width="2.1" stroke-linejoin="round"/>
+    ${dots(budgetArr,'#3F6B4F')}${dots(spentArr,'#A87B3F')}
+    <line id="trCross" x1="0" x2="0" y1="${top}" y2="${H-bot}" stroke="#A87B3F" stroke-width="1" opacity="0"/>
     ${monthsTxt}`;
   svg.__d = {spentArr, budgetArr, months, X, Y, stepX, W, H, padL};
   if(!svg.__bound){
