@@ -618,7 +618,7 @@
   :root{ color-scheme: light dark; }
   .cat-cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:4px 14px 8px; }
   .cc{ background:color-mix(in srgb,var(--c) 12%,var(--card)); border-radius:12px; padding:9px 8px; min-width:0; }
-  .cc-n{ font-size:11px; display:flex; gap:4px; align-items:flex-start; line-height:1.25; min-height:2.5em; overflow:hidden; } .cc-n span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+  .cc-n{ font-size:11px; display:flex; gap:4px; align-items:flex-start; line-height:1.25; min-height:2.5em; overflow:hidden; } .cc-n span{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:break-word; word-break:normal; }
   .cc-v{ font-size:13px; font-weight:700; margin:5px 0 6px; }
   .cc-b{ height:5px; background:color-mix(in srgb,var(--c) 22%,transparent); border-radius:3px; overflow:hidden; } .cc-b i{ display:block; height:100%; background:var(--c); border-radius:3px; }
   .day-head{ display:flex; align-items:center; gap:10px; padding:12px 0 6px; border-bottom:1px solid var(--ink-soft); }
@@ -2289,7 +2289,7 @@ function render(){
   expensesForPeriod(cur.year, cur.monthIdx).forEach(e=>{ catTotals[e.category]=(catTotals[e.category]||0)+parseFloat(e.amount); });
   let topCatKey=null, topAmt=0;
   Object.entries(catTotals).forEach(([c,a])=>{ if(a>topAmt){topAmt=a; topCatKey=c;} });
-  const topCatDisplay = topCatKey ? categoryName(topCatKey) : '—';
+  const topCatDisplay = topCatKey ? categoryName(topCatKey).replace(/\//g,'/\u200B') : '—';
 
   document.getElementById('summaryStrip').innerHTML = `
     <div class="sum-card">
@@ -4057,7 +4057,7 @@ function renderCatCards(){
   const bud = Math.max(periodBudget(p.year,p.monthIdx), 1);
   el.innerHTML = list.map(([c,a])=>{
     const r = a/bud, col = r>0.30 ? 'var(--red)' : r>0.15 ? '#C9962E' : 'var(--green)';
-    return `<div class="cc" style="--c:${col}"><div class="cc-n">${categoryEmoji(c)||'•'} <span>${escapeHtml(categoryName(c))}</span></div><div class="cc-v mono">${fmt(a)}</div><div class="cc-b"><i style="width:${Math.min(100,r*100).toFixed(1)}%"></i></div></div>`;
+    return `<div class="cc" style="--c:${col}"><div class="cc-n">${categoryEmoji(c)||'•'} <span>${escapeHtml(categoryName(c)).replace(/\//g,'/\u200B')}</span></div><div class="cc-v mono">${fmt(a)}</div><div class="cc-b"><i style="width:${Math.min(100,r*100).toFixed(1)}%"></i></div></div>`;
   }).join('');
 }
 function groupByDay(list, rowFn){
@@ -4091,8 +4091,9 @@ const saveQT = ()=>LedgerLocal.set('quickTpl', JSON.stringify(QT));
 function renderQuick(){
   const row = document.getElementById('qtRow'), list = document.getElementById('qtList');
   if(!row || !list || !QT) return;
-  row.style.display = QT.length ? '' : 'none';
-  row.innerHTML = QT.map(x=>`<button type="button" data-qt="${x.id}">${categoryEmoji(x.category)||'•'} ${escapeHtml(x.desc)} · ${fmtShort(x.amount)}</button>`).join('');
+  /* the starred templates no longer sit on Home; they stay in Settings and in the add form */
+  row.style.display = 'none';
+  row.innerHTML = '';
   list.innerHTML = QT.length ? QT.map(x=>`<div class="qt-item"><span>${categoryEmoji(x.category)||'•'} ${escapeHtml(x.desc)} · ${fmtShort(x.amount)}</span><button type="button" data-qt-del="${x.id}" aria-label="Delete">✕</button></div>`).join('') : `<div class="empty-note">${escapeHtml(t('qtEmpty'))}</div>`;
   const sb = document.getElementById('qtSaveBtn'); if(sb) sb.title = t('qtTip');
 }
