@@ -1448,12 +1448,6 @@ async function loadState(){
     if(mig){ await saveExpenses(); await saveRecurring(); }
     if(state.quickItems.includes('Saving Thunder')){ state.quickItems = state.quickItems.map(x=>x==='Saving Thunder'?'Thndr Investment':x); LedgerLocal.set('quickItems', JSON.stringify(state.quickItems)); }
   }
-  { /* the bank's published rate moved to 17.57%: carry any investment still on the old 17.03 with it */
-    let rMig=false;
-    (state.investments||[]).forEach(v=>{ const r=parseFloat(v.rate); if(r>0 && Math.abs(r-17.03)<0.005){ v.rate=17.57; rMig=true; } });
-    if(rMig) await saveInvestments();
-  }
-  { /* redacted: one-time investment carry removed from this repository */ }
   applyLanguage();
   const changed = applyRecurring();
   if(changed) await saveExpenses();
