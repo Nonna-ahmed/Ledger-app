@@ -717,6 +717,23 @@
   .sal-block.fold.open > .sal-title::after{ transform:rotate(90deg); }
   .sal-block.fold:not(.open) > *:not(.sal-title){ display:none !important; }
   .sal-block.fold.open > .sal-title{ margin-bottom:8px; }
+  .search-wrap{ padding:8px 14px 0; }
+  .search-open{ display:flex; align-items:center; gap:9px; width:100%; box-sizing:border-box; padding:10px 13px; background:var(--card); border:1px solid var(--paper-line); border-radius:12px; color:var(--ink-soft); font-family:inherit; font-size:13px; letter-spacing:.02em; cursor:pointer; box-shadow:var(--shadow); }
+  .search-open svg{ flex:0 0 auto; opacity:.75; }
+  .search-open:active{ transform:scale(.995); }
+  .search-input{ width:100%; box-sizing:border-box; margin:2px 0 12px; padding:11px 13px; border-radius:12px; border:1px solid var(--paper-line); background:var(--card); color:var(--ink); font-family:inherit; font-size:15px; }
+  .search-input:focus{ outline:none; border-color:var(--brass); }
+  .search-count{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:2px 0 8px; }
+  .search-month{ margin-bottom:14px; }
+  .search-mhead{ display:flex; justify-content:space-between; align-items:baseline; font-family:'Fraunces',serif; font-size:13px; color:var(--brass); padding:6px 0 4px; border-bottom:1px solid var(--paper-line); }
+  .search-mhead b{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft); font-weight:400; }
+  .search-row{ display:flex; width:100%; align-items:center; justify-content:space-between; gap:10px; background:none; border:none; border-bottom:1px solid var(--paper-line); padding:9px 2px; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer; }
+  .search-row:last-child{ border-bottom:none; }
+  .sr-left{ display:flex; align-items:center; gap:9px; min-width:0; }
+  .sr-txt{ display:flex; flex-direction:column; min-width:0; }
+  .sr-txt b{ font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sr-txt small{ font-size:11px; color:var(--ink-soft); }
+  .sr-amt{ font-size:13px; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -758,6 +775,7 @@
 <div class="banner info-banner" id="iosBanner"><span class="mark">📲</span><span data-i18n="iosInstall">To install: tap the Share icon, then "Add to Home Screen".</span><button class="dismiss" id="iosBannerDismiss">✕</button></div>
 
 <div class="summary-strip" id="summaryStrip" data-tab="home"></div>
+<div class="search-wrap" data-tab="home"><button type="button" id="searchOpen" class="search-open"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg><span data-i18n="searchOpenLabel">Search entries</span></button></div>
 <div class="period-hero" id="periodHero" data-tab="home"></div>
 <div class="cat-cards" id="catCards" data-tab="home"></div>
 <div class="qt-row" id="qtRow" data-tab="home"></div>
@@ -1051,6 +1069,15 @@
   </div>
 </div>
 
+<div class="sheet-overlay" id="searchOverlay">
+  <div class="sheet search-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header"><h2 data-i18n="searchTitle">Search entries</h2><button class="sheet-close" id="searchClose" type="button">✕</button></div>
+    <input id="searchInput" class="search-input" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Description, category or amount">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+</div>
+
 <div class="sheet-overlay" id="sheetOverlay">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -1189,7 +1216,7 @@ function catIcoHtml(key, size){
 const translations = {
   en: {
     appEyebrow: "The Ledger", appTitle: "Annual Spending",
-    exportJson: "Export JSON", statsTipHint: "Touch a bar to see the date and amount", statsMonthly: "Monthly spending", driveTitle: "Google Drive backup", driveClientPlaceholder: "Google OAuth Client ID", driveBackup: "Back up now", driveRestore: "Restore", driveRestoreTitle: "Restore from Drive", driveRedirectLabel: "Redirect address to add in Google Cloud (tap to copy):", driveForget: "Forget Google connection", driveNoClient: "Paste your Google Client ID first", driveBackingUp: "Backing up to Drive…", driveDone: "Backup saved to Google Drive ✓", driveNoBackups: "No backups found in Drive yet.", driveSessionExpired: "Google session expired — tap again", driveError: (m)=>`Drive error: ${m}`, driveDenied: "Google sign-in was cancelled", driveLast: (d)=>`Last Drive backup: ${d}`, driveNever: "No Drive backup yet.", driveForgot: "Disconnected from Google", driveCopied: "Address copied", driveReminder: "It's been a week since your last Drive backup",
+    exportJson: "Export JSON", searchOpenLabel: "Search entries", searchTitle: "Search entries", searchPlaceholder: "Description, category or amount", searchHint: "Type a description, a category or an amount.", searchNone: "Nothing matches that.", searchCount: (n)=>`${n} ${n===1?'entry':'entries'}`, statsTipHint: "Touch a bar to see the date and amount", statsMonthly: "Monthly spending", driveTitle: "Google Drive backup", driveClientPlaceholder: "Google OAuth Client ID", driveBackup: "Back up now", driveRestore: "Restore", driveRestoreTitle: "Restore from Drive", driveRedirectLabel: "Redirect address to add in Google Cloud (tap to copy):", driveForget: "Forget Google connection", driveNoClient: "Paste your Google Client ID first", driveBackingUp: "Backing up to Drive…", driveDone: "Backup saved to Google Drive ✓", driveNoBackups: "No backups found in Drive yet.", driveSessionExpired: "Google session expired — tap again", driveError: (m)=>`Drive error: ${m}`, driveDenied: "Google sign-in was cancelled", driveLast: (d)=>`Last Drive backup: ${d}`, driveNever: "No Drive backup yet.", driveForgot: "Disconnected from Google", driveCopied: "Address copied", driveReminder: "It's been a week since your last Drive backup",
      navHome:"Home", navPlan:"Goals & Invest", navBills:"Bills", lcTitle:"Category limits (this period)", lcEdit:"Edit", lcSave:"Save", lcCopied:"Carried over from the last period — adjust and save", lcSavedMsg:"Limits saved", lcLeft:"left", lcOver:"over", lcNone:"no limit", qtManage:"Quick templates", qtAdded:"Added", qtSaved:"Template saved", qtNeed:"Fill description and amount first", qtEmpty:"No templates yet. Fill the add form and tap ⭐.", qtTip:"Save as quick template", themeLabel:"Appearance", themeAuto:"Auto (phone)", themeLight:"Light", themeDark:"Dark", navStats:"Stats", statsMonth:"Month", statsYear:"Year", statsTop:"Top categories", statsDaily:"Daily spending", statsEmpty:"No expenses in this period", navSettings:"Settings", otherCats:"Other",
     lockEnter:"Enter PIN", lockSetTitle:"Choose a 4-digit PIN", lockConfirm:"Repeat the PIN", lockWrong:"Wrong PIN", lockMismatch:"PINs didn't match, try again", lockSaved:"Lock enabled", lockRemoved:"Lock removed", lockLabel:"App lock (PIN)", lockSet:"Set PIN", lockRemove:"Remove", lockBio:"Fingerprint / Face", lockBioLabel:"Fingerprint / Face unlock", lockRemoveTitle:"Enter PIN to remove the lock", bioFail:"Biometric setup failed", exportCsv: "Export CSV", importJson: "Import JSON", importTitle: "Import backup", importSummary: (e,i,g,c)=>`This file has ${e} expenses, ${i} bonuses, ${g} goals and ${c} deposits. Merge adds only what is missing. Replace deletes your current data first.`, importMerge: "Merge with current data", importReplace: "Replace everything", toastImportDone: (n,c)=>`Imported ${n} items`+(c?` · ${c} duplicate recurring cleaned`:""), toastImportFailed: "Not a valid Ledger backup file",
     monthlySalary: "Base salary (before any raise)", salaryChanges: "Salary changes (raises)", salaryFrom: "From", salaryHint: "Months before the first change keep the base salary.", toastSalarySaved: "Salary change saved", payday: "Payday (day of month)",
@@ -1270,7 +1297,7 @@ const translations = {
   },
   ar: {
     appEyebrow: "الدفتر", appTitle: "الإنفاق السنوي",
-    exportJson: "تصدير JSON", statsTipHint: "المسي أي عمود عشان تشوفي التاريخ والمبلغ", statsMonthly: "الصرف الشهري", driveTitle: "نسخة احتياطية على Google Drive", driveClientPlaceholder: "Google OAuth Client ID", driveBackup: "نسخ احتياطي الآن", driveRestore: "استرجاع", driveRestoreTitle: "استرجاع من Drive", driveRedirectLabel: "العنوان اللي تضيفيه في Google Cloud (اضغطي للنسخ):", driveForget: "إلغاء الربط مع Google", driveNoClient: "الصقي الـ Client ID بتاع Google الأول", driveBackingUp: "جاري النسخ على Drive…", driveDone: "اتحفظت النسخة على Google Drive ✓", driveNoBackups: "مفيش نسخ على Drive لسه.", driveSessionExpired: "جلسة Google خلصت — اضغطي تاني", driveError: (m)=>`خطأ في Drive: ${m}`, driveDenied: "تم إلغاء تسجيل الدخول لـ Google", driveLast: (d)=>`آخر نسخة على Drive: ${d}`, driveNever: "مفيش نسخة على Drive لسه.", driveForgot: "تم فصل الربط مع Google", driveCopied: "تم نسخ العنوان", driveReminder: "عدّى أسبوع من آخر نسخة على Drive",
+    exportJson: "تصدير JSON", searchOpenLabel: "ابحثي في القيود", searchTitle: "ابحثي في القيود", searchPlaceholder: "وصف أو فئة أو مبلغ", searchHint: "اكتبي وصف أو فئة أو مبلغ.", searchNone: "مفيش نتائج.", searchCount: (n)=>`${n} قيد`, statsTipHint: "المسي أي عمود عشان تشوفي التاريخ والمبلغ", statsMonthly: "الصرف الشهري", driveTitle: "نسخة احتياطية على Google Drive", driveClientPlaceholder: "Google OAuth Client ID", driveBackup: "نسخ احتياطي الآن", driveRestore: "استرجاع", driveRestoreTitle: "استرجاع من Drive", driveRedirectLabel: "العنوان اللي تضيفيه في Google Cloud (اضغطي للنسخ):", driveForget: "إلغاء الربط مع Google", driveNoClient: "الصقي الـ Client ID بتاع Google الأول", driveBackingUp: "جاري النسخ على Drive…", driveDone: "اتحفظت النسخة على Google Drive ✓", driveNoBackups: "مفيش نسخ على Drive لسه.", driveSessionExpired: "جلسة Google خلصت — اضغطي تاني", driveError: (m)=>`خطأ في Drive: ${m}`, driveDenied: "تم إلغاء تسجيل الدخول لـ Google", driveLast: (d)=>`آخر نسخة على Drive: ${d}`, driveNever: "مفيش نسخة على Drive لسه.", driveForgot: "تم فصل الربط مع Google", driveCopied: "تم نسخ العنوان", driveReminder: "عدّى أسبوع من آخر نسخة على Drive",
      navHome:"الرئيسية", navPlan:"الأهداف والاستثمار", navBills:"الفواتير", lcTitle:"حدود الفئات (الفترة الحالية)", lcEdit:"تعديل", lcSave:"حفظ", lcCopied:"منقولة من الفترة السابقة، عدّلها واحفظ", lcSavedMsg:"تم حفظ الحدود", lcLeft:"متبقي", lcOver:"زيادة", lcNone:"بدون حد", qtManage:"القوالب السريعة", qtAdded:"تمت إضافة", qtSaved:"تم حفظ القالب", qtNeed:"اكتب الوصف والمبلغ الأول", qtEmpty:"مفيش قوالب لسه. املا فورم الإضافة واضغط ⭐", qtTip:"احفظ كقالب سريع", themeLabel:"المظهر", themeAuto:"تلقائي (حسب الموبايل)", themeLight:"فاتح", themeDark:"داكن", navStats:"الإحصائيات", statsMonth:"شهري", statsYear:"سنوي", statsTop:"أعلى الفئات", statsDaily:"المصروف اليومي", statsEmpty:"مفيش مصروفات في الفترة دي", navSettings:"الإعدادات", otherCats:"أخرى",
     lockEnter:"اكتب الرقم السري", lockSetTitle:"اختار رقم سري من 4 أرقام", lockConfirm:"اكتب الرقم تاني للتأكيد", lockWrong:"الرقم غلط", lockMismatch:"الرقمين مش زي بعض، جرب تاني", lockSaved:"تم تفعيل القفل", lockRemoved:"تم إلغاء القفل", lockLabel:"قفل التطبيق (PIN)", lockSet:"تفعيل", lockRemove:"إلغاء", lockBio:"بصمة / وجه", lockBioLabel:"الفتح بالبصمة / الوجه", lockRemoveTitle:"اكتب الرقم السري لإلغاء القفل", bioFail:"تعذر تفعيل البصمة", exportCsv: "تصدير CSV", importJson: "استيراد JSON", importTitle: "استيراد نسخة احتياطية", importSummary: (e,i,g,c)=>`الملف فيه ${e} مصروف و${i} مكافأة و${g} هدف و${c} إيداع. الدمج بيضيف الناقص بس، والاستبدال بيمسح بياناتك الحالية الأول.`, importMerge: "دمج مع البيانات الحالية", importReplace: "استبدال كل حاجة", toastImportDone: (n,c)=>`تم استيراد ${n} عنصر`+(c?` · تم حذف ${c} مصروف متكرر مكرر`:""), toastImportFailed: "الملف ده مش نسخة احتياطية صالحة",
     monthlySalary: "الراتب الأساسي (قبل أي زيادة)", salaryChanges: "تغييرات المرتب (الزيادات)", salaryFrom: "من", salaryHint: "الشهور قبل أول تغيير بتفضل على الراتب الأساسي.", toastSalarySaved: "تم حفظ تغيير المرتب", payday: "يوم استلام الراتب (يوم الشهر)",
@@ -4463,6 +4490,43 @@ loadState().then(()=>{ try{ resumeDrive(); }catch(e){ console.error(e); } });
   g('typeExpense').addEventListener('click',()=>setTimeout(sync,0)); g('typeIncome').addEventListener('click',()=>setTimeout(sync,0));
   g('addMoreBtn').addEventListener('click',()=>{ const p=g('morePanel'); const o=p.classList.toggle('open'); g('addMoreBtn').classList.toggle('on',o); g('addMoreBtn').setAttribute('aria-expanded',o); });
   sync();
+})();
+</script>
+<script>
+(function(){
+  const overlay=document.getElementById('searchOverlay'), input=document.getElementById('searchInput'), out=document.getElementById('searchResults');
+  if(!overlay||!input||!out) return;
+  function run(){
+    const q=(input.value||'').trim().toLowerCase();
+    if(!q){ out.innerHTML='<div class="empty-note">'+t('searchHint')+'</div>'; return; }
+    const hits=state.expenses.filter(e=>{
+      const hay=((e.desc||'')+' '+(categoryName(e.category)||'')+' '+String(e.amount)+' '+e.date).toLowerCase();
+      return hay.indexOf(q)>=0;
+    }).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,80);
+    if(!hits.length){ out.innerHTML='<div class="empty-note">'+t('searchNone')+'</div>'; return; }
+    const groups={};
+    hits.forEach(e=>{ const p=periodOf(e.date); const k=p.year+'-'+String(p.monthIdx).padStart(2,'0'); (groups[k]=groups[k]||[]).push(e); });
+    out.innerHTML='<div class="search-count">'+t('searchCount', hits.length)+'</div>'+Object.keys(groups).sort().reverse().map(k=>{
+      const parts=k.split('-'), yy=+parts[0], mm=+parts[1];
+      const tot=groups[k].reduce((a,e)=>a+parseFloat(e.amount),0);
+      return '<div class="search-month"><div class="search-mhead"><span>'+periodLabel(yy,mm)+'</span><b>EGP '+fmt(tot)+'</b></div>'+
+        groups[k].map(e=>'<button type="button" class="search-row" data-id="'+e.id+'"><span class="sr-left">'+catIcoHtml(e.category,16)+'<span class="sr-txt"><b>'+escapeHtml(e.desc)+'</b><small>'+formatDate(e.date)+' &middot; '+escapeHtml(categoryName(e.category))+'</small></span></span><span class="sr-amt mono">'+fmt(e.amount)+'</span></button>').join('')+'</div>';
+    }).join('');
+    out.querySelectorAll('.search-row').forEach(b=>b.addEventListener('click',()=>{
+      const e=state.expenses.find(x=>x.id===b.dataset.id); if(!e) return;
+      overlay.classList.remove('open');
+      const per=periodOf(e.date);
+      state.year=fyOf(per.year,per.monthIdx);
+      render();
+      openPeriodSheet(per.monthIdx);
+      setTimeout(()=>openEditExpense(e.id), 380);
+    }));
+  }
+  const openBtn = document.getElementById('searchOpen');
+  if(openBtn) openBtn.addEventListener('click',()=>{ input.value=''; run(); overlay.classList.add('open'); setTimeout(()=>input.focus(),150); });
+  document.getElementById('searchClose').addEventListener('click',()=>overlay.classList.remove('open'));
+  overlay.addEventListener('click',ev=>{ if(ev.target===overlay) overlay.classList.remove('open'); });
+  input.addEventListener('input', run);
 })();
 </script>
 </body>
