@@ -167,6 +167,11 @@
   .cat-row .cat-name{ flex:1; }
   .cat-row button{ background:none; border:none; font-size:16px; cursor:pointer; padding:4px 6px; color:var(--ink-soft); }
   .cat-row button.cat-del{ color:var(--red); }
+  .cat-ico{ width:43px; height:43px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .cat-ico svg{ width:24px; height:24px; display:block; fill:none; stroke:#fff; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .cat-row.hidden-cat .cat-ico{ background:#3B4454 !important; }
+  .cat-row.hidden-cat .cat-ico svg{ stroke:#8B94A6; }
+  .cat-row.hidden-cat .cat-name{ text-decoration:line-through; }
   .cat-add{ display:flex; gap:6px; margin-top:12px; }
   .cat-add input:nth-child(2){ flex:1; }
   .cat-add button{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; background:var(--brass); color:var(--ink); border:none; border-radius:7px; padding:7px 12px; cursor:pointer; }
@@ -548,7 +553,10 @@
   .bnav{ position:fixed; left:0; right:0; bottom:0; z-index:31; display:flex; align-items:stretch; background:var(--card); border-top:1px solid var(--paper-line); padding-bottom:env(safe-area-inset-bottom); }
   .bnav button{ flex:1 1 0; min-width:0; background:none; border:none; padding:6px 2px 6px; font-family:inherit; font-size:10.5px; color:var(--ink-soft); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; cursor:pointer; min-height:52px; }
   .bnav button:not(.fab-wrap) > span:last-child{ font-size:10px; line-height:1.15; max-width:100%; text-align:center; overflow-wrap:break-word; }
-  .bnav .ni{ font-size:18px; line-height:1; }
+  .bnav .ni{ font-size:18px; line-height:1; height:18px; display:flex; align-items:center; justify-content:center; }
+  .bnav .nic{ width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .bnav .nic svg{ width:13px; height:13px; display:block; fill:none; stroke:#fff; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; }
+  .bnav button.active .nic{ background:var(--brass) !important; }
   .bnav button.active{ color:var(--brass); font-weight:700; }
   .add-bar{ bottom:var(--navh, calc(52px + env(safe-area-inset-bottom))) !important; padding-bottom:12px !important; }
   body[data-tab="home"] [data-tab]:not([data-tab="home"]),
@@ -932,11 +940,11 @@
 </div>
 
 <nav class="bnav" id="bnav">
-  <button type="button" data-tab-go="home"><span class="ni">🏠</span><span data-i18n="navHome">Home</span></button>
-  <button type="button" data-tab-go="plan"><span class="ni">🎯</span><span data-i18n="navPlan">Goals & Invest</span></button>
+  <button type="button" data-tab-go="home"><span class="ni"><span class="nic" style="background:#4A7FC1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.4 11.4 12 4.1l8.6 7.3"/><path d="M6.1 9.5v10.4h11.8V9.5"/></svg></span></span><span data-i18n="navHome">Home</span></button>
+  <button type="button" data-tab-go="plan"><span class="ni"><span class="nic" style="background:#7E6BC4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.7"/><circle cx="12" cy="12" r="3.7"/><circle cx="12" cy="12" r="1.05" fill="#fff" stroke="none"/></svg></span></span><span data-i18n="navPlan">Goals & Invest</span></button>
   <button type="button" class="fab-wrap" id="navAdd" aria-label="Add"><span>+</span></button>
-  <button type="button" data-tab-go="stats"><span class="ni">📊</span><span data-i18n="navStats">Stats</span></button>
-  <button type="button" data-tab-go="settings"><span class="ni">⚙️</span><span data-i18n="navSettings">Settings</span></button>
+  <button type="button" data-tab-go="stats"><span class="ni"><span class="nic" style="background:#3F8A62"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18.6v-5.4"/><path d="M12 18.6v-9.4"/><path d="M18 18.6v-13"/></svg></span></span><span data-i18n="navStats">Stats</span></button>
+  <button type="button" data-tab-go="settings"><span class="ni"><span class="nic" style="background:#A87B3F"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" stroke="none" fill-rule="evenodd" d="M10.26 5.22 L10.35 2.54 L13.65 2.54 L13.74 5.22 L15.56 5.97 L17.52 4.15 L19.85 6.48 L18.03 8.44 L18.78 10.26 L21.46 10.35 L21.46 13.65 L18.78 13.74 L18.03 15.56 L19.85 17.52 L17.52 19.85 L15.56 18.03 L13.74 18.78 L13.65 21.46 L10.35 21.46 L10.26 18.78 L8.44 18.03 L6.48 19.85 L4.15 17.52 L5.97 15.56 L5.22 13.74 L2.54 13.65 L2.54 10.35 L5.22 10.26 L5.97 8.44 L4.15 6.48 L6.48 4.15 L8.44 5.97 Z M15.20 12.00 A3.2 3.2 0 1 0 8.80 12.00 A3.2 3.2 0 1 0 15.20 12.00 Z"/></svg></span></span><span data-i18n="navSettings">Settings</span></button>
 </nav>
 <div class="lock" id="lockScreen"><div class="lock-box">
   <div class="lock-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A876" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
@@ -1026,7 +1034,7 @@
   <div class="sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-header"><h2 data-i18n="catManage">Categories</h2><button class="sheet-close" id="catClose" type="button">✕</button></div>
-    <div class="set-note" data-i18n="catManageNote">Rename, change the emoji, or hide any category. Hidden ones disappear from the lists but old expenses keep them.</div>
+    <div class="set-note" data-i18n="catManageNote">Rename or hide any category. Hidden ones disappear from the lists but old expenses keep them.</div>
     <div id="catList"></div>
     <div class="cat-add">
       <input id="newCatEmoji" maxlength="4" placeholder="🙂" class="cat-emoji">
@@ -1113,6 +1121,51 @@
 const CATEGORY_KEYS = ["Transport","Food/Groceries","Utilities","Phone/Internet","Medical/Health","Sport","Education","Debt Payment","Entertainment","Clothing","Cosmetics","Sweets","Charity","Savings","Other"];
 const BASE_CATEGORY_KEYS = CATEGORY_KEYS.slice();
 const DEFAULT_CAT_EMOJI = {"Transport":"🚌","Food/Groceries":"🛒","Utilities":"💡","Phone/Internet":"📱","Medical/Health":"💊","Sport":"🏃","Education":"📚","Debt Payment":"💳","Entertainment":"🎬","Clothing":"👕","Cosmetics":"💄","Sweets":"🍰","Charity":"🤲","Savings":"🐷","Other":"📦"};
+/* ---------- icon treatment: white glyph on a solid colour circle ---------- */
+const CAT_ICON_MAP = {
+  "Transport":      { g:'bus',      c:'#3E7FC1' },
+  "Food/Groceries": { g:'cart',     c:'#D9A23C' },
+  "Utilities":      { g:'bulb',     c:'#38A08C' },
+  "Phone/Internet": { g:'phone',    c:'#7B6AC9' },
+  "Medical/Health": { g:'pill',     c:'#CE4B50' },
+  "Sport":          { g:'dumbbell', c:'#4F9E58' },
+  "Education":      { g:'book',     c:'#9A67BF' },
+  "Debt Payment":   { g:'card',     c:'#3B4454' },
+  "Entertainment":  { g:'play',     c:'#D2588F' },
+  "Clothing":       { g:'shirt',    c:'#B2763F' },
+  "Cosmetics":      { g:'lipstick', c:'#C2519C' },
+  "Sweets":         { g:'cupcake',  c:'#E0674F' },
+  "Charity":        { g:'heart',    c:'#6C8F3E' },
+  "Savings":        { g:'coins',    c:'#2C6E91' },
+  "Other":          { g:'box',      c:'#6B7280' }
+};
+const CAT_GLYPHS = {
+  bus:      '<rect x="3.6" y="4.4" width="16.8" height="13" rx="2"/><path d="M3.6 10.2h16.8M12 4.4v5.8"/><circle cx="7.6" cy="19.4" r="1.7"/><circle cx="16.4" cy="19.4" r="1.7"/>',
+  cart:     '<path d="M2.8 4.4h2.6l2.4 9.6h10.4"/><path d="M6.2 7.2h14.6l-1.8 7H8.1"/><circle cx="10.2" cy="19.4" r="1.6"/><circle cx="17.4" cy="19.4" r="1.6"/>',
+  bulb:     '<path d="M12 3.4a5.6 5.6 0 0 0-3.3 10.1v2.3h6.6v-2.3A5.6 5.6 0 0 0 12 3.4z"/><path d="M9.4 18.6h5.2M10.6 21h2.8"/>',
+  phone:    '<rect x="6.6" y="2.8" width="10.8" height="18.4" rx="2.4"/><path d="M10.4 5.8h3.2M11 18.2h2"/>',
+  pill:     '<g transform="rotate(-40 12 12)"><rect x="4.4" y="9.2" width="15.2" height="5.6" rx="2.8"/><path d="M12 9.2v5.6"/></g>',
+  dumbbell: '<path d="M8.6 12h6.8"/><path d="M7.6 8.4v7.2M16.4 8.4v7.2"/><path d="M4.6 10.4v3.2M19.4 10.4v3.2"/>',
+  book:     '<path d="M12 6.8C10.2 5.5 7.8 5.1 5 5.4v12.2c2.8-.3 5.2.1 7 1.4 1.8-1.3 4.2-1.7 7-1.4V5.4c-2.8-.3-5.2.1-7 1.4z"/><path d="M12 6.8v12.2"/>',
+  card:     '<rect x="2.8" y="5.6" width="18.4" height="12.8" rx="2"/><path d="M2.8 10.4h18.4M6.2 14.8h4.4"/>',
+  play:     '<path d="M9.2 7.2 16.8 12 9.2 16.8z"/>',
+  shirt:    '<path d="M8.9 4.6 12 6.9l3.1-2.3 4.1 2.4-1.8 3.5-1.4-.7v9.7H8v-9.7l-1.4.7-1.8-3.5z"/>',
+  lipstick: '<g transform="rotate(-32 12 12)"><rect x="7.6" y="11" width="8.8" height="9.4" rx="2"/><path d="M9.4 11V7.4L14.6 4.8V11"/></g>',
+  cupcake:  '<path d="M6.6 12.6h10.8l-1.4 7.2H8z"/><path d="M6.6 12.6a5.4 5.4 0 0 1 10.8 0"/><circle cx="12" cy="5.2" r="1.2"/><path d="M10 15.2v3.2M14 15.2v3.2"/>',
+  heart:    '<path d="M12 20.2c-1.4-1.2-8.4-5.8-8.4-10.6a4.6 4.6 0 0 1 8.4-2.6 4.6 4.6 0 0 1 8.4 2.6c0 4.8-7 9.4-8.4 10.6z"/>',
+  coins:    '<ellipse cx="12" cy="7.6" rx="6.4" ry="2.9"/><path d="M5.6 7.6v4.2c0 1.6 2.9 2.9 6.4 2.9s6.4-1.3 6.4-2.9V7.6"/><path d="M5.6 11.8v4.2c0 1.6 2.9 2.9 6.4 2.9s6.4-1.3 6.4-2.9v-4.2"/>',
+  box:      '<rect x="4.2" y="4.6" width="15.6" height="14.8" rx="2"/><path d="M4.2 9.6h15.6M9.4 9.6v9.8"/>'
+};
+const CAT_ICON_EXTRA = ["#2E86AB","#A23B72","#5B8E7D","#BC4B51","#8E7DBE","#3D5A80"];
+function catIconColor(key){
+  const m = CAT_ICON_MAP[key]; if(m) return m.c;
+  let h = 0; for(const ch of String(key)) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+  return CAT_ICON_EXTRA[h % CAT_ICON_EXTRA.length];
+}
+function catIconSvg(key){
+  const m = CAT_ICON_MAP[key], body = CAT_GLYPHS[m ? m.g : 'box'] || CAT_GLYPHS.box;
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + body + '</svg>';
+}
 
 const translations = {
   en: {
@@ -1139,7 +1192,7 @@ const translations = {
     saveGoal: "Save goal", newGoal: "+ New goal", noGoalsYet: "No goals yet.",
     addAmountPlaceholder: "Amount", quickItemsLabel: "Quick items (separate with commas)", addToGoal: "Add to goal", voiceListening: 'Listening… say e.g. "Groceries 120"', voiceAdded: (d,a,c)=>`Added: ${d} · ${a} · ${c}`, voiceNoAmount: "Didn't catch the amount — say it in digits", voiceDenied: "Microphone permission is blocked", voiceFailed: "Couldn't hear that, try again",
     reportBtn: "📄 Report", reportPdf: "Save as PDF", reportExcel: "Excel / share", reportTitle: "Monthly report", rSalary: "Salary", rBonus: "Bonuses", rAvailable: "Total available", rRemaining: "Remaining", rVsPrev: "Spent vs last period", colDate: "Date", colDesc: "Description", colCategory: "Category", colAmount: "Amount", rBonuses: "Bonuses", rNone: "None", shSummary: "Summary", shCategories: "Categories", shExpenses: "Expenses", shBonuses: "Bonuses", toastPdfHint: 'Choose "Save as PDF" in the print screen', toastExcelReady: "Excel file ready", rReportPeriod: "Pay-period report", rGenerated: (d)=>`Generated ${d}`, rAvailableShort: "Available", curEgp: "EGP", rIncomeLine: (s,b,c)=>`Salary ${s} + Bonuses ${b} + Carried over ${c}`, rVsPrevUp: (a,p)=>`Spent vs previous period: up ${a} (${p}%)`, rVsPrevDown: (a,p)=>`Spent vs previous period: down ${a} (${p}%)`, rVsPrevSame: "Spent vs previous period: no change", rVsPrevNone: "No spending in the previous period to compare with", rTotalExpenses: "Total expenses", rTotalBonuses: "Total bonuses", rAmtCur: (c)=>`Amount (${c})`, rCenterSub: (c)=>`${c} spent`,
-    investments: "Investments", newInvest: "+ Track an investment", invNamePlaceholder: "Name (e.g. Thndr)", invLinkedGoal: "Linked goal", saveInvest: "Save", updateInvest: "Update value", invNoGoal: "— no goal (optional) —", invInvested: "Invested", invNow: "Now", invProfit: "Profit / loss", invNoValue: "Add the current value to see your profit", invUpdated: (d)=>`Value updated ${d}`, invSince: (a)=>`+${a} deposited since`, invHistory: "History", bonusSourcesLabel: "Bonus sources (separate with commas)", bonusSourcePlaceholder: "— source —", bonusNoSource: "No source", colSource: "Source", shSources: "Sources", ysIncomeSplit: (s,b)=>`Salary ${s} + bonuses ${b}`, ysBonusTitle: "Bonuses", ysBonusNone: "No bonuses logged this year yet.", ysBonusTotal: "Total bonuses", ysBonusCount: "Number of bonuses", ysBonusAvg: "Average per bonus", ysBonusHighest: "Highest bonus", ysBonusFrom: "Where it came from", ysBonusTop: (n,p)=>`most from ${n} (${p}%)`, ysBonusMonths: "Months with bonuses", colMonth: "Month", colIncome: "Income", shMonths: "Months", catManage: "Categories", catManageBtn: "Manage", catManageNote: "Rename, change the emoji, or hide any category. Hidden ones disappear from the lists but old expenses keep them.", catNamePlaceholder: "New category name", catShow: "Show", catHide: "Hide", catDeleteTitle: "Delete this category?", catDeleteBody: (n,c)=>`"${n}" will be removed. ${c} expense(s) in it will move to Other.`, toastEnterCatName: "Enter a category name", toastCatAdded: "Category added",
+    investments: "Investments", newInvest: "+ Track an investment", invNamePlaceholder: "Name (e.g. Thndr)", invLinkedGoal: "Linked goal", saveInvest: "Save", updateInvest: "Update value", invNoGoal: "— no goal (optional) —", invInvested: "Invested", invNow: "Now", invProfit: "Profit / loss", invNoValue: "Add the current value to see your profit", invUpdated: (d)=>`Value updated ${d}`, invSince: (a)=>`+${a} deposited since`, invHistory: "History", bonusSourcesLabel: "Bonus sources (separate with commas)", bonusSourcePlaceholder: "— source —", bonusNoSource: "No source", colSource: "Source", shSources: "Sources", ysIncomeSplit: (s,b)=>`Salary ${s} + bonuses ${b}`, ysBonusTitle: "Bonuses", ysBonusNone: "No bonuses logged this year yet.", ysBonusTotal: "Total bonuses", ysBonusCount: "Number of bonuses", ysBonusAvg: "Average per bonus", ysBonusHighest: "Highest bonus", ysBonusFrom: "Where it came from", ysBonusTop: (n,p)=>`most from ${n} (${p}%)`, ysBonusMonths: "Months with bonuses", colMonth: "Month", colIncome: "Income", shMonths: "Months", catManage: "Categories", catManageBtn: "Manage", catManageNote: "Rename or hide any category. Hidden ones disappear from the lists but old expenses keep them.", catNamePlaceholder: "New category name", catShow: "Show", catHide: "Hide", catDeleteTitle: "Delete this category?", catDeleteBody: (n,c)=>`"${n}" will be removed. ${c} expense(s) in it will move to Other.`, toastEnterCatName: "Enter a category name", toastCatAdded: "Category added",
     badges: "Achievements", badgeUnlocked: (n)=>`New achievement: ${n}`,
     bd_first: "First expense", bd_first_d: "Log your first expense", bd_streak7: "7-day streak", bd_streak7_d: "Log expenses 7 days in a row", bd_streak30: "30-day streak", bd_streak30_d: "Log expenses 30 days in a row", bd_noSweets: "A week without sweets", bd_noSweets_d: "7 days with no sweets while still logging", bd_under1: "Under budget", bd_under1_d: "Finish a month spending less than your income", bd_under3: "Three good months", bd_under3_d: "Finish 3 months under budget", bd_save20: "20% saver", bd_save20_d: "Keep 20% of a month's income unspent", bd_goalHalf: "Halfway there", bd_goalHalf_d: "Reach 50% of a goal", bd_goalDone: "Goal reached", bd_goalDone_d: "Reach 100% of a goal", bd_saved1k: "Saved 1,000", bd_saved1k_d: "1,000 EGP deposited to goals", bd_saved5k: "Saved 5,000", bd_saved5k_d: "5,000 EGP deposited to goals", bd_saved10k: "Saved 10,000", bd_saved10k_d: "10,000 EGP deposited to goals", bd_charity: "Giving", bd_charity_d: "Log a charity expense", bd_investor: "Investor", bd_investor_d: "Start tracking an investment", bd_backup: "Safe and sound", bd_backup_d: "Export or import a backup",
      ysBtn: "📊 Year summary", ysTitle: (l)=>`Year summary ${l}`, ysNone: "No spending in this year yet.", ysElapsed: (n)=>`Based on ${n} months so far`, ysSpent: "Total spent", ysIncome: "Salary + bonuses", ysSaved: "Left after spending", ysDeficit: "Overspent by", ysAvg: "Average per month", ysDeposits: "Deposited to goals", ysPriciest: "Most expensive month", ysCheapest: "Lightest month", ysBiggest: "Biggest single expense", ysTop5: "Where your money went", ysPctSpent: "of income spent", ysSalary: "Salary", ysBonuses: (n)=>`Bonuses (${n})`, ysWent: "Where it went",
@@ -1220,7 +1273,7 @@ const translations = {
     saveGoal: "حفظ الهدف", newGoal: "+ هدف جديد", noGoalsYet: "لا توجد أهداف بعد.",
     addAmountPlaceholder: "المبلغ", quickItemsLabel: "الأزرار السريعة (افصلي بينها بفاصلة)", addToGoal: "إضافة لهدف", voiceListening: 'بسمعك… قولي مثلًا «بقالة 120»', voiceAdded: (d,a,c)=>`تم التسجيل: ${d} · ${a} · ${c}`, voiceNoAmount: "ما سمعتش المبلغ — قوليه بالأرقام", voiceDenied: "إذن الميكروفون مقفول", voiceFailed: "ما سمعتش كويس، جرّبي تاني",
     reportBtn: "📄 تقرير", reportPdf: "حفظ PDF", reportExcel: "Excel / مشاركة", reportTitle: "التقرير الشهري", rSalary: "المرتب", rBonus: "المكافآت", rAvailable: "إجمالي المتاح", rRemaining: "المتبقي", rVsPrev: "الصرف مقارنة بالفترة السابقة", colDate: "التاريخ", colDesc: "الوصف", colCategory: "الفئة", colAmount: "المبلغ", rBonuses: "المكافآت", rNone: "لا يوجد", shSummary: "الملخص", shCategories: "الفئات", shExpenses: "المصاريف", shBonuses: "المكافآت", toastPdfHint: 'اختاري «حفظ كـ PDF» في شاشة الطباعة', toastExcelReady: "ملف Excel جاهز", rReportPeriod: "تقرير فترة المرتب", rGenerated: (d)=>`اتعمل في ${d}`, rAvailableShort: "المتاح", curEgp: "جنيه", rIncomeLine: (s,b,c)=>`مرتب ${s} + مكافآت ${b} + مرحَّل ${c}`, rVsPrevUp: (a,p)=>`الصرف مقارنة بالفترة السابقة: زيادة ${a} (${p}%)`, rVsPrevDown: (a,p)=>`الصرف مقارنة بالفترة السابقة: أقل ${a} (${p}%)`, rVsPrevSame: "الصرف مقارنة بالفترة السابقة: مفيش تغيير", rVsPrevNone: "مفيش صرف في الفترة السابقة للمقارنة", rTotalExpenses: "إجمالي المصاريف", rTotalBonuses: "إجمالي المكافآت", rAmtCur: (c)=>`المبلغ (${c})`, rCenterSub: (c)=>`${c} مصروف`,
-    investments: "الاستثمارات", newInvest: "+ تتبّع استثمار", invNamePlaceholder: "الاسم (مثلًا Thndr)", invLinkedGoal: "الهدف المربوط", saveInvest: "حفظ", updateInvest: "تحديث القيمة", invNoGoal: "— بدون هدف (اختياري) —", invInvested: "اللي حطيتيه", invNow: "قيمته دلوقتي", invProfit: "الربح / الخسارة", invNoValue: "سجّلي القيمة الحالية عشان يظهر الربح", invUpdated: (d)=>`آخر تحديث للقيمة ${d}`, invSince: (a)=>`+${a} اتضاف بعدها`, invHistory: "السجل", bonusSourcesLabel: "مصادر المكافآت (افصلي بينها بفاصلة)", bonusSourcePlaceholder: "— المصدر —", bonusNoSource: "بدون مصدر", colSource: "المصدر", shSources: "المصادر", ysIncomeSplit: (s,b)=>`مرتب ${s} + مكافآت ${b}`, ysBonusTitle: "المكافآت", ysBonusNone: "مفيش مكافآت متسجّلة في السنة دي لسه.", ysBonusTotal: "إجمالي المكافآت", ysBonusCount: "عدد المكافآت", ysBonusAvg: "متوسط المكافأة", ysBonusHighest: "أعلى مكافأة", ysBonusFrom: "جاية منين", ysBonusTop: (n,p)=>`أكتر مصدر ${n} (${p}%)`, ysBonusMonths: "شهور فيها مكافآت", colMonth: "الشهر", colIncome: "الدخل", shMonths: "الشهور", catManage: "الفئات", catManageBtn: "إدارة", catManageNote: "غيّري الاسم أو الإيموجي أو اخفي أي فئة. اللي بتتخفي بتختفي من القوايم بس والمصاريف القديمة بتفضل ليها.", catNamePlaceholder: "اسم الفئة الجديدة", catShow: "إظهار", catHide: "إخفاء", catDeleteTitle: "حذف الفئة دي؟", catDeleteBody: (n,c)=>`هتتمسح "${n}". ${c} مصروف فيها هيروحوا لـ أخرى.`, toastEnterCatName: "اكتبي اسم الفئة", toastCatAdded: "تمت إضافة الفئة",
+    investments: "الاستثمارات", newInvest: "+ تتبّع استثمار", invNamePlaceholder: "الاسم (مثلًا Thndr)", invLinkedGoal: "الهدف المربوط", saveInvest: "حفظ", updateInvest: "تحديث القيمة", invNoGoal: "— بدون هدف (اختياري) —", invInvested: "اللي حطيتيه", invNow: "قيمته دلوقتي", invProfit: "الربح / الخسارة", invNoValue: "سجّلي القيمة الحالية عشان يظهر الربح", invUpdated: (d)=>`آخر تحديث للقيمة ${d}`, invSince: (a)=>`+${a} اتضاف بعدها`, invHistory: "السجل", bonusSourcesLabel: "مصادر المكافآت (افصلي بينها بفاصلة)", bonusSourcePlaceholder: "— المصدر —", bonusNoSource: "بدون مصدر", colSource: "المصدر", shSources: "المصادر", ysIncomeSplit: (s,b)=>`مرتب ${s} + مكافآت ${b}`, ysBonusTitle: "المكافآت", ysBonusNone: "مفيش مكافآت متسجّلة في السنة دي لسه.", ysBonusTotal: "إجمالي المكافآت", ysBonusCount: "عدد المكافآت", ysBonusAvg: "متوسط المكافأة", ysBonusHighest: "أعلى مكافأة", ysBonusFrom: "جاية منين", ysBonusTop: (n,p)=>`أكتر مصدر ${n} (${p}%)`, ysBonusMonths: "شهور فيها مكافآت", colMonth: "الشهر", colIncome: "الدخل", shMonths: "الشهور", catManage: "الفئات", catManageBtn: "إدارة", catManageNote: "غيّري الاسم أو اخفي أي فئة. اللي بتتخفي بتختفي من القوايم بس والمصاريف القديمة بتفضل ليها.", catNamePlaceholder: "اسم الفئة الجديدة", catShow: "إظهار", catHide: "إخفاء", catDeleteTitle: "حذف الفئة دي؟", catDeleteBody: (n,c)=>`هتتمسح "${n}". ${c} مصروف فيها هيروحوا لـ أخرى.`, toastEnterCatName: "اكتبي اسم الفئة", toastCatAdded: "تمت إضافة الفئة",
     badges: "الإنجازات", badgeUnlocked: (n)=>`إنجاز جديد: ${n}`,
     bd_first: "أول مصروف", bd_first_d: "سجّلي أول مصروف", bd_streak7: "أسبوع متواصل", bd_streak7_d: "سجّلي مصاريفك 7 أيام ورا بعض", bd_streak30: "30 يوم متواصل", bd_streak30_d: "سجّلي مصاريفك 30 يوم ورا بعض", bd_noSweets: "أسبوع بدون حلويات", bd_noSweets_d: "7 أيام من غير حلويات وإنتي بتسجّلي", bd_under1: "تحت الميزانية", bd_under1_d: "خلّصي شهر وصرفك أقل من دخلك", bd_under3: "تلات شهور حلوين", bd_under3_d: "خلّصي 3 شهور تحت الميزانية", bd_save20: "مدّخرة 20%", bd_save20_d: "فضّلتي 20% من دخل شهر من غير صرف", bd_goalHalf: "نص الطريق", bd_goalHalf_d: "وصلتي 50% من هدف", bd_goalDone: "هدف اتحقق", bd_goalDone_d: "وصلتي 100% من هدف", bd_saved1k: "حوّشتي 1,000", bd_saved1k_d: "1,000 جنيه إيداعات في الأهداف", bd_saved5k: "حوّشتي 5,000", bd_saved5k_d: "5,000 جنيه إيداعات في الأهداف", bd_saved10k: "حوّشتي 10,000", bd_saved10k_d: "10,000 جنيه إيداعات في الأهداف", bd_charity: "عطاء", bd_charity_d: "سجّلي مصروف صدقة", bd_investor: "مستثمرة", bd_investor_d: "ابدأي تتبّع استثمار", bd_backup: "بياناتك في أمان", bd_backup_d: "صدّري أو استوردي نسخة احتياطية",
      ysBtn: "📊 ملخص السنة", ysTitle: (l)=>`ملخص السنة ${l}`, ysNone: "مفيش مصاريف في السنة دي لسه.", ysElapsed: (n)=>`على أساس ${n} شهر لحد دلوقتي`, ysSpent: "إجمالي الصرف", ysIncome: "المرتب + المكافآت", ysSaved: "اللي فضل بعد الصرف", ysDeficit: "صرفتي زيادة بـ", ysAvg: "المتوسط في الشهر", ysDeposits: "إيداعات الأهداف", ysPriciest: "أغلى شهر", ysCheapest: "أخف شهر", ysBiggest: "أكبر مصروف", ysTop5: "فلوسك راحت فين", ysPctSpent: "من الدخل اتصرف", ysSalary: "المرتب", ysBonuses: (n)=>`المكافآت (${n})`, ysWent: "راحت فين",
@@ -3668,7 +3721,7 @@ function renderCatManager(){
   document.getElementById('catList').innerHTML = keys.map(k=>{
     const ov = catOverride(k), isCustom = !!customCat(k), hid = !!ov.hidden && !isProtectedCat(k);
     return `<div class="cat-row${hid?' hidden-cat':''}" data-key="${escapeHtml(k)}">
-      <input class="cat-emoji" maxlength="4" value="${escapeHtml(categoryEmoji(k))}">
+      <span class="cat-ico" style="background:${catIconColor(k)}" aria-hidden="true">${catIconSvg(k)}</span>
       <input class="cat-name" maxlength="30" value="${escapeHtml(ov.name || (isCustom ? customCat(k).name : ((translations[state.lang]||translations.en).categories[k]||k)))}">
       ${isProtectedCat(k) ? '' : `<button class="cat-eye" type="button" title="${t(hid?'catShow':'catHide')}">${hid?'🚫':'👁'}</button>`}
       ${isCustom ? `<button class="cat-del" type="button" title="${t('delete')}">✕</button>` : ''}
@@ -3676,12 +3729,6 @@ function renderCatManager(){
   }).join('');
   document.querySelectorAll('#catList .cat-row').forEach(row=>{
     const key = row.dataset.key;
-    row.querySelector('.cat-emoji').addEventListener('change', e=>{
-      const v = cleanCatText(e.target.value).slice(0,8);
-      const c = customCat(key);
-      if(c) c.emoji = v; else { state.catConfig.overrides[key] = {...catOverride(key), emoji:v}; }
-      saveCatConfig(); catsChanged();
-    });
     row.querySelector('.cat-name').addEventListener('change', e=>{
       const v = cleanCatText(e.target.value).slice(0,30);
       const c = customCat(key);
