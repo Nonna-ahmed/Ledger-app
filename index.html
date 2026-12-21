@@ -266,7 +266,12 @@
   .inv-actions input[type=number], .inv-actions input[data-money]{ width:96px; } .inv-actions input[type=date]{ width:132px; }
   .inv-actions button{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; border-radius:6px; padding:7px 10px; cursor:pointer; border:1px solid var(--paper-line); background:transparent; color:var(--ink-soft); }
   .inv-actions .sp{ flex:1; } .inv-actions .dep-toggle{ border:none; padding:7px 4px; }
-  .inv-updform{ display:none; gap:6px; margin-top:8px; align-items:center; } .inv-updform.open{ display:flex; }
+  .inv-post{ display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-size:11px; color:var(--ink-soft); margin:0 0 8px; }
+  .inv-post-asof{ background:var(--paper); border-radius:5px; padding:2px 6px; }
+  .inv-post-next{ opacity:.9; }
+  .inv-updform{ display:none; flex-direction:column; gap:6px; margin-top:8px; } .inv-updform.open{ display:flex; }
+  .inv-updrow{ display:flex; gap:6px; align-items:center; }
+  .inv-updform label{ font-size:11px; color:var(--ink-soft); white-space:nowrap; }
   .inv-updform input{ font-family:'JetBrains Mono',monospace; font-size:13px; background:transparent; border:1px solid var(--paper-line); border-radius:6px; padding:8px; min-width:0; color:var(--ink); }
   .inv-updform input[type=number], .inv-updform input[data-money]{ flex:1; } .inv-updform input[type=date]{ width:128px; }
   .inv-updform .inv-upd{ font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; border-radius:6px; padding:8px 12px; cursor:pointer; background:var(--brass); color:var(--ink); border:1px solid var(--brass); }
@@ -1247,7 +1252,7 @@ const translations = {
     simBtn: "What if I cut back?", simCat: "Category", simPct: "Cut by %", simGoal: "Goal", simNoGoal: "— no goal —", simAvg: (c,a)=>`You spend about ${a} a month on ${c}.`, simSave: (m,y)=>`Cutting it saves ${m} a month — ${y} a year.`, simFaster: (m0,m1,d,e)=>`You'd reach the goal in ${m1} months instead of ${m0} (${d} sooner), around ${e}.`, simReach: (m1,e)=>`At that pace you'd reach the goal in about ${m1} months, around ${e}.`, simBefore: "That's before your deadline ✓", simAfter: "That's still after your deadline.", simDone: "This goal is already reached.", simNoData: "No spending in this category yet.",
      invRatePlaceholder: "Annual return % (optional, e.g. 17.57)", invPostNote: "credited every day, shown Sun–Thu with Thursday covering Friday and Saturday", invNowEst: "Now (est.)", invEstNote: (r)=>`Estimated at ${r}% / year`, invEstFromReal: (d)=>`from your real value on ${d}`, invEstNoReal: "no real value entered yet",
     calcBtn: "Returns calculator", calcAmount: "Amount", calcRate: "Annual rate %", calcGains: "Expected gains per month", calcTotalLabel: "Sum of 12 months gains", calcDay: "/day", calcWithdraw: (p,a)=>`Withdrawing monthly gains earns ${p}%, or ${a} EGP a year.`,
-     invValuePlaceholder: "Current value", invGoalMissing: "Linked goal was deleted", invInvestedPlaceholder: "Amount invested (if no goal)", invNoGoalLabel: "No linked goal", invNeedInvested: "add the amount you invested to see profit", invAtThen: (a)=>`invested ${a}`, noInvestYet: "No investments tracked yet.", toastEnterValue: "Enter the current value", toastInvestUpdated: "Value updated", toastInvestSaved: "Investment saved", toastNeedGoal: "Create a savings goal first, then link it", toastPickGoal: "Pick the goal that holds your deposits", deleteInvestTitle: "Delete this investment?", deleteInvestBody: (n)=>`"${n}" and its value history will be removed. Its profit stops counting in the goal; your goal and deposits stay.`,
+     invValuePlaceholder: "Current value", invRateShort: "Annual rate %", invRateExample: "e.g. 17.57", invAsOf: (d)=>`credited through ${d}`, invAsOfCarried: "(Thursday's post)", invPostToday: "next gain 5:00 PM today", invPostTomorrow: "next gain 5:00 PM tomorrow", invPostOn: (d)=>`next gain 5:00 PM ${d}`, invPostCovers: "(covers Fri & Sat)", toastValueRateUpdated: "Value and rate updated", invGoalMissing: "Linked goal was deleted", invInvestedPlaceholder: "Amount invested (if no goal)", invNoGoalLabel: "No linked goal", invNeedInvested: "add the amount you invested to see profit", invAtThen: (a)=>`invested ${a}`, noInvestYet: "No investments tracked yet.", toastEnterValue: "Enter the current value", toastInvestUpdated: "Value updated", toastInvestSaved: "Investment saved", toastNeedGoal: "Create a savings goal first, then link it", toastPickGoal: "Pick the goal that holds your deposits", deleteInvestTitle: "Delete this investment?", deleteInvestBody: (n)=>`"${n}" and its value history will be removed. Its profit stops counting in the goal; your goal and deposits stay.`,
      noGoalOpt: "— No goal —", linkedDeposit: "from an expense", compareTitle: "Vs last month", compareNoPrev: "No spending last month to compare with.", compareSame: "No real change vs last month.", compareMore: "more than last month", compareLess: "less than last month", undoBtn: "Undo", toastRepeated: (d,a)=>`Added again: ${d} · ${a}`, toastUndone: "Removed", goalDeadlineLabel: "Deadline (optional)", updateGoal: "Update goal", toastGoalUpdated: "Goal updated", goalDueIn: (d,n)=>`Due ${d} · ${n} days left`, goalDueToday: (d)=>`Due today (${d})`, goalLate: (d,n)=>`Was due ${d} · ${n} days late`, goalPerMonth: (a)=>`≈ EGP ${a} / month needed`, goalDone: "Goal reached ✓", planSaved: "Saved toward goals", planOf: (a)=>`of ${a} EGP`, planInvSep: (n,pl)=>`Investments tracked separately (not added here): ${n} now · ${pl} profit`, planInvAll: "All investments", egpNow: "EGP now", planInvLine: (inv,pl,pct)=>`Invested ${inv} · ${pl} profit (${pct})`, planInvLinkedNote: "Profit in investments linked to a goal is added to that goal.", planInvNoValue: "Add a current value to see the total.", planInvInGoals: (pl)=>`Includes ${pl} EGP investment profit in goals`, planInvInGoalsLoss: (pl)=>`Includes ${pl} EGP investment loss in goals`, planInvUnlinked: (n,pl)=>`Other investments (no goal): ${n} now · ${pl} profit`, goalInvProfit: (a,n)=>`Includes ${a} EGP investment profit from ${n}`, goalInvProfitEst: (a,n)=>`Includes ${a} EGP estimated profit from ${n}`, goalInvLoss: (a,n)=>`Includes ${a} EGP investment loss from ${n}`, goalInvPending: (n)=>`Add ${n}'s current value to count its profit here`, invProfitRow: "Investment profit", invProfitRowEst: "Investment profit (est.)", invProfitInGoal: "profit counted in this goal", invProfitInGoalEst: "est. profit counted in this goal", invLossInGoal: "loss counted in this goal", goalOnTrack: "On track", goalBehind: "Behind pace", goalPaceNote: "Estimate from your last 3 months of deposits", addMoney: "+ Add money", stSpent: "Spent this period", stBelow: (n)=>`${n}% below last period`, stAbove: (n)=>`${n}% above last period`, stBudgetLine: (b,l)=>`of ${b} budget · ${l} left`, stAvgDay: (a)=>`avg ${a}/day`, stPace: (a)=>`pace guide: ${a}/day for the rest of the period (not a promise)`, stBusiest: (d,a)=>`Busiest day: ${d} · EGP ${a}`, ofSpending: "of spending", vsLast: "vs last period", stCmpMoreAbs: (v)=>`${v} more than last period`, stCmpLessAbs: (v)=>`${v} less than last period`, setMoney: "Money", setPersonalize: "Personalize", setSecurity: "Security & alerts", setBackup: "Backup", carriedOver: "Carried over", allCategories: "All categories", filteredTotal: "Total", depositHistory: "Deposits", hideHistory: "Hide", noDepositsYet: "No deposits yet.", deleteDepositTitle: "Delete this deposit?", deleteDepositBody: "This will reduce the saved amount.", toastDepositDeleted: "Deposit deleted", toastEnterDate: "Pick a date", addBtn: "+ Add", delete: "Delete",
     recurringExpenses: "Recurring expenses",
     noRecurringYet: 'None yet — check "repeat every pay period" when adding an expense.',
@@ -1328,7 +1333,7 @@ const translations = {
     simBtn: "لو قللت؟", simCat: "الفئة", simPct: "التقليل %", simGoal: "الهدف", simNoGoal: "— بدون هدف —", simAvg: (c,a)=>`بتصرفي حوالي ${a} في الشهر على ${c}.`, simSave: (m,y)=>`لو قللتيها هتوفّري ${m} في الشهر، يعني ${y} في السنة.`, simFaster: (m0,m1,d,e)=>`هتوصلي للهدف في ${m1} شهر بدل ${m0} (أسرع بـ ${d})، تقريبًا ${e}.`, simReach: (m1,e)=>`بالسرعة دي هتوصلي للهدف في حوالي ${m1} شهر، تقريبًا ${e}.`, simBefore: "ده قبل ميعاد الهدف ✓", simAfter: "ده لسه بعد ميعاد الهدف.", simDone: "الهدف ده اتحقق بالفعل.", simNoData: "مفيش مصاريف على الفئة دي لسه.",
      invRatePlaceholder: "العائد السنوي % (اختياري، مثلًا 17.57)", invPostNote: "بيتحسب كل يوم، وبيظهر من الأحد للخميس والخميس بيجمع الجمعة والسبت", invNowEst: "قيمته الآن (تقدير)", invEstNote: (r)=>`تقدير بمعدل ${r}% في السنة`, invEstFromReal: (d)=>`من قيمتك الحقيقية يوم ${d}`, invEstNoReal: "لسه ما سجّلتيش قيمة حقيقية",
     calcBtn: "حاسبة العائد", calcAmount: "المبلغ", calcRate: "العائد السنوي %", calcGains: "الأرباح المتوقعة كل شهر", calcTotalLabel: "مجموع أرباح 12 شهر", calcDay: "/يوم", calcWithdraw: (p,a)=>`لو سحبتي الأرباح كل شهر العائد ${p}%، يعني ${a} جنيه في السنة.`,
-     invValuePlaceholder: "القيمة الحالية", invGoalMissing: "الهدف المربوط اتمسح", invInvestedPlaceholder: "المبلغ اللي حطيتيه (لو بدون هدف)", invNoGoalLabel: "بدون هدف مربوط", invNeedInvested: "سجّلي المبلغ اللي حطيتيه عشان يظهر الربح", invAtThen: (a)=>`كان محطوط ${a}`, noInvestYet: "لسه مفيش استثمارات متتبّعة.", toastEnterValue: "اكتبي القيمة الحالية", toastInvestUpdated: "تم تحديث القيمة", toastInvestSaved: "تم حفظ الاستثمار", toastNeedGoal: "اعملي هدف ادخار الأول وبعدين اربطيه", toastPickGoal: "اختاري الهدف اللي فيه إيداعاتك", deleteInvestTitle: "حذف الاستثمار ده؟", deleteInvestBody: (n)=>`سيتم حذف "${n}" وسجل قيمته. ربحه مش هيتحسب في الهدف تاني، والهدف والإيداعات هيفضلوا زي ما هم.`,
+     invValuePlaceholder: "القيمة الحالية", invRateShort: "العائد السنوي %", invRateExample: "مثلًا 17.57", invAsOf: (d)=>`محسوب لحد ${d}`, invAsOfCarried: "(بوست الخميس)", invPostToday: "الربح الجديد ٥:٠٠ م النهاردة", invPostTomorrow: "الربح الجديد ٥:٠٠ م بكرة", invPostOn: (d)=>`الربح الجديد ٥:٠٠ م ${d}`, invPostCovers: "(بيغطي الجمعة والسبت)", toastValueRateUpdated: "اتحدّثت القيمة والعائد", invGoalMissing: "الهدف المربوط اتمسح", invInvestedPlaceholder: "المبلغ اللي حطيتيه (لو بدون هدف)", invNoGoalLabel: "بدون هدف مربوط", invNeedInvested: "سجّلي المبلغ اللي حطيتيه عشان يظهر الربح", invAtThen: (a)=>`كان محطوط ${a}`, noInvestYet: "لسه مفيش استثمارات متتبّعة.", toastEnterValue: "اكتبي القيمة الحالية", toastInvestUpdated: "تم تحديث القيمة", toastInvestSaved: "تم حفظ الاستثمار", toastNeedGoal: "اعملي هدف ادخار الأول وبعدين اربطيه", toastPickGoal: "اختاري الهدف اللي فيه إيداعاتك", deleteInvestTitle: "حذف الاستثمار ده؟", deleteInvestBody: (n)=>`سيتم حذف "${n}" وسجل قيمته. ربحه مش هيتحسب في الهدف تاني، والهدف والإيداعات هيفضلوا زي ما هم.`,
      noGoalOpt: "— بدون هدف —", linkedDeposit: "من مصروف", compareTitle: "مقارنة بالشهر السابق", compareNoPrev: "مفيش مصاريف في الشهر السابق للمقارنة.", compareSame: "مفيش تغيير يُذكر عن الشهر السابق.", compareMore: "أكتر من الشهر السابق", compareLess: "أقل من الشهر السابق", undoBtn: "تراجع", toastRepeated: (d,a)=>`اتضاف تاني: ${d} · ${a}`, toastUndone: "تم الحذف", goalDeadlineLabel: "تاريخ الانتهاء (اختياري)", updateGoal: "تحديث الهدف", toastGoalUpdated: "تم تحديث الهدف", goalDueIn: (d,n)=>`ينتهي ${d} · باقي ${n} يوم`, goalDueToday: (d)=>`ينتهي النهارده (${d})`, goalLate: (d,n)=>`كان ينتهي ${d} · متأخر ${n} يوم`, goalPerMonth: (a)=>`≈ ${a} جنيه / شهر مطلوب`, goalDone: "تم تحقيق الهدف ✓", planSaved: "المدّخر للأهداف", planOf: (a)=>`من ${a} جنيه`, planInvSep: (n,pl)=>`الاستثمارات منفصلة (غير مضافة هنا): ${n} حاليًا · ربح ${pl}`, planInvAll: "كل الاستثمارات", egpNow: "جنيه الآن", planInvLine: (inv,pl,pct)=>`المستثمر ${inv} · ${pl} ربح (${pct})`, planInvLinkedNote: "ربح الاستثمارات المربوطة بهدف بيتضاف على الهدف.", planInvNoValue: "سجّلي قيمة حالية عشان يظهر الإجمالي.", planInvInGoals: (pl)=>`شامل ${pl} جنيه ربح استثمارات في الأهداف`, planInvInGoalsLoss: (pl)=>`شامل ${pl} جنيه خسارة استثمارات في الأهداف`, planInvUnlinked: (n,pl)=>`استثمارات تانية (بدون هدف): ${n} حاليًا · ${pl} ربح`, goalInvProfit: (a,n)=>`شامل ${a} جنيه ربح من ${n}`, goalInvProfitEst: (a,n)=>`شامل ${a} جنيه ربح تقديري من ${n}`, goalInvLoss: (a,n)=>`شامل ${a} جنيه خسارة من ${n}`, goalInvPending: (n)=>`سجّلي قيمة ${n} الحالية عشان يتحسب ربحها هنا`, invProfitRow: "ربح الاستثمار", invProfitRowEst: "ربح الاستثمار (تقديري)", invProfitInGoal: "الربح متحسب في الهدف", invProfitInGoalEst: "الربح التقديري متحسب في الهدف", invLossInGoal: "الخسارة متحسبة في الهدف", goalOnTrack: "ماشية صح", goalBehind: "متأخرة عن المعدل", goalPaceNote: "تقدير من إيداعات آخر 3 شهور", addMoney: "+ إضافة مبلغ", stSpent: "المصروف في الفترة", stBelow: (n)=>`أقل ${n}% من الفترة السابقة`, stAbove: (n)=>`أكتر ${n}% من الفترة السابقة`, stBudgetLine: (b,l)=>`من ميزانية ${b} · باقي ${l}`, stAvgDay: (a)=>`متوسط ${a}/يوم`, stPace: (a)=>`مؤشر: ${a}/يوم لباقي الفترة (مش وعد)`, stBusiest: (d,a)=>`أكتر يوم صرف: ${d} · ${a} جنيه`, ofSpending: "من الصرف", vsLast: "مقارنة بالفترة السابقة", stCmpMoreAbs: (v)=>`${v} أكتر من الفترة السابقة`, stCmpLessAbs: (v)=>`${v} أقل من الفترة السابقة`, setMoney: "الفلوس", setPersonalize: "التخصيص", setSecurity: "الأمان والتنبيهات", setBackup: "النسخ الاحتياطي", carriedOver: "المرحَّل من الشهر السابق", allCategories: "كل الفئات", filteredTotal: "الإجمالي", depositHistory: "الإيداعات", hideHistory: "إخفاء", noDepositsYet: "لا توجد إيداعات بعد.", deleteDepositTitle: "حذف هذا الإيداع؟", deleteDepositBody: "سيتم خصم المبلغ من المدخر.", toastDepositDeleted: "تم حذف الإيداع", toastEnterDate: "اختر التاريخ", addBtn: "+ إضافة", delete: "حذف",
     recurringExpenses: "المصروفات المتكررة",
     noRecurringYet: 'لا يوجد بعد — فعّل خيار "تكرار كل فترة راتب" عند إضافة مصروف.',
@@ -1515,6 +1520,7 @@ function showToast(msg, action){
 }
 function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str; return d.innerHTML; }
 function formatDate(dateStr){ const d=new Date(dateStr+'T00:00:00'); return d.toLocaleDateString(currentLocale(), {year:'numeric', month:'short', day:'numeric'}); }
+function fmtDayShort(dateStr){ const d=new Date(dateStr+'T00:00:00'); return d.toLocaleDateString(currentLocale(), {weekday:'short', day:'numeric', month:'short'}); }
 
 /* ---------------- Load / persist state ---------------- */
 async function loadState(){
@@ -3292,6 +3298,35 @@ function invGrow(amount, fromDate, toDate, rate){
   const days = Math.max(0, (new Date(toDate+'T00:00:00') - new Date(fromDate+'T00:00:00'))/86400000);
   return amount * Math.pow(1+rate/100, days/365);
 }
+/* The bank posts the day's gain after 5pm, so the credited day does not roll over until 17:00 local.
+   Accrual stays daily, but the gain shows Sun–Thu only, with Thursday's post carrying Friday and Saturday. */
+const THNDR_POST_HOUR = 17;
+function invCreditDate(now){
+  const d = now ? new Date(now) : new Date();
+  const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  if(d.getHours() < THNDR_POST_HOUR) day.setDate(day.getDate()-1);   /* today's gain is not in yet */
+  const wd = day.getDay();                                          /* 0 Sun … 6 Sat */
+  if(wd >= 4) day.setDate(day.getDate() + (6-wd));                  /* Thursday's post covers Friday and Saturday */
+  return localDateStr(day);
+}
+/* the next 5pm that falls on a posting day */
+function invNextPost(now){
+  const d = now ? new Date(now) : new Date();
+  const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), THNDR_POST_HOUR, 0, 0);
+  if(d >= at) at.setDate(at.getDate()+1);
+  while(at.getDay()===5 || at.getDay()===6) at.setDate(at.getDate()+1);
+  return at;
+}
+function invPostLabel(now){
+  const d = now ? new Date(now) : new Date();
+  const at = invNextPost(d);
+  const same = (a,b)=>a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  const tmrw = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+  const covers = at.getDay()===4 ? ' '+t('invPostCovers') : '';
+  if(same(at,d)) return t('invPostToday') + covers;
+  if(same(at,tmrw)) return t('invPostTomorrow') + covers;
+  return t('invPostOn', fmtDayShort(localDateStr(at))) + covers;
+}
 /* estimated value today: last real value (or each deposit) compounded at the annual rate */
 function invEstimate(v, toDate){
   const rate = parseFloat(v.rate); if(!(rate>0)) return null;
@@ -3307,7 +3342,7 @@ function invStats(v){
   const vals = (v.valuations||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
   const investedNow = invSavedFor(v);
   const last = vals[0];
-  const est = invEstimate(v, todayStr());
+  const est = invEstimate(v, invCreditDate());   /* a new day is only credited after 5pm */
   const out = {investedNow, last: last||null, est};
   if(last){
     out.investedAt = invSavedFor(v, last.date);
@@ -3368,6 +3403,7 @@ function renderInvestments(){
         <div><span>${t('invProfit')}</span><b class="${plCls}">${hasPL ? (pl>=0?'+':'−')+fmtShort(Math.abs(pl)) : '—'}</b></div>
       </div>
       <div class="inv-note">${note}</div>
+      ${useEst ? (()=>{ const cd = invCreditDate(); const carried = new Date(cd+'T00:00:00').getDay()===6 && new Date().getDay()!==6; return `<div class="inv-post"><span class="inv-post-asof">${t('invAsOf', fmtDayShort(cd))}${carried ? ' '+t('invAsOfCarried') : ''}</span><span class="inv-post-next">${invPostLabel()}</span></div>`; })() : ''}
       <div class="inv-actions">
         <button class="inv-updtoggle" data-id="${v.id}">${t('updateInvest')}</button>
         <button class="dep-toggle inv-toggle" data-id="${v.id}">${open?'▾':'▸'} ${t('invHistory')} (${vals.length})</button>
@@ -3376,9 +3412,15 @@ function renderInvestments(){
         <button class="inv-del" data-id="${v.id}">${t('delete')}</button>
       </div>
       <div class="inv-updform" id="invform-${v.id}">
-        <input type="text" inputmode="decimal" data-money placeholder="${t('invValuePlaceholder')}" id="invval-${v.id}">
-        <input type="date" value="${todayStr()}" id="invdate-${v.id}">
-        <button class="inv-upd" data-id="${v.id}">${t('saveInvest')}</button>
+        <div class="inv-updrow">
+          <input type="text" inputmode="decimal" data-money placeholder="${t('invValuePlaceholder')}" id="invval-${v.id}">
+          <input type="date" value="${todayStr()}" id="invdate-${v.id}">
+        </div>
+        <div class="inv-updrow">
+          <label for="invrate-${v.id}">${t('invRateShort')}</label>
+          <input type="text" inputmode="decimal" data-money placeholder="${t('invRateExample')}" id="invrate-${v.id}" value="${v.rate||''}">
+          <button class="inv-upd" data-id="${v.id}">${t('saveInvest')}</button>
+        </div>
       </div>
       ${open ? `<div class="dep-list">${vals.length ? vals.map(x=>{ const inv = invSavedFor(v, x.date); const p = inv>0 ? (x.value-inv)/inv*100 : null; return `<div class="inv-hist-row"><span class="mono">${formatDate(x.date)}</span><span class="mono v">${fmtShort(x.value)}</span><span class="mono" style="color:var(--ink-soft)">${t('invAtThen', fmtShort(inv))} · ${fmtPct(p)}</span><button class="dep-del inv-hist-del" data-v="${v.id}" data-id="${x.id}" title="${t('delete')}">✕</button></div>`; }).join('') : `<div class="empty-note">${t('invNoValue')}</div>`}</div>` : ''}
       </div>
@@ -3391,10 +3433,16 @@ function renderInvestments(){
     const val = moneyParse(document.getElementById('invval-'+v.id).value);
     const date = document.getElementById('invdate-'+v.id).value || todayStr();
     if(isNaN(val) || val<0){ showToast(t('toastEnterValue')); return; }
+    /* the rate can be set in the same save: it changes, so it is entered with the profit */
+    const rateEl = document.getElementById('invrate-'+v.id);
+    const newRate = rateEl ? moneyParse(rateEl.value) : NaN;
+    const rateChanged = !isNaN(newRate) && newRate>0 && Math.abs((parseFloat(v.rate)||0)-newRate)>0.0001;
     v.valuations = v.valuations || [];
     const same = v.valuations.find(x=>x.date===date);
     if(same) same.value = val; else v.valuations.push({id:genId(), date, value:val});
-    await saveInvestments(); renderGoals(); showToast(t('toastInvestUpdated'));
+    if(!isNaN(newRate) && newRate>0) v.rate = newRate;
+    await saveInvestments(); renderGoals(); renderInvestments();
+    showToast(rateChanged ? t('toastValueRateUpdated') : t('toastInvestUpdated'));
   }));
   list.querySelectorAll('.inv-updtoggle').forEach(b=>b.addEventListener('click', ()=>{ const f=document.getElementById('invform-'+b.dataset.id); f.classList.toggle('open'); if(f.classList.contains('open')) document.getElementById('invval-'+b.dataset.id).focus(); }));
   list.querySelectorAll('.inv-edit').forEach(b=>b.addEventListener('click', ()=>{
