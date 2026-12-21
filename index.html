@@ -593,9 +593,12 @@
   .lock-pad{ display:grid; grid-template-columns:repeat(3,72px); justify-content:center; gap:14px 22px; direction:ltr; }
   .lock-pad button{ width:72px; height:72px; padding:0; border-radius:50%; border:1px solid #4A5A73; background:rgba(255,255,255,.07); color:var(--paper); font-family:'JetBrains Mono',monospace; font-size:24px; cursor:pointer; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; }
   .lock-pad button:active{ background:var(--brass); color:var(--ink); }
+  /* v66: the key text keeps a light ink in dark mode too, where --paper would go near-black */
+  #lockScreen .lock-pad button{ color:#EDEAE4; }
+  #lockScreen .lock-pad button:active{ color:var(--ink); }
   .lock-link{ background:none; border:none; color:var(--brass-soft); font-family:inherit; font-size:13px; margin-top:14px; cursor:pointer; padding:8px; display:block; width:100%; }
   /* v66: optional photo behind the lock, chosen in Settings. Nothing else about the lock changes. */
-  #lockScreen.has-photo{ background-image:var(--lockScrim), var(--lockPhoto) !important; background-size:cover !important; background-position:center !important; background-repeat:no-repeat !important; --lockScrim:linear-gradient(180deg, rgba(11,15,22,.74) 0%, rgba(11,15,22,.60) 30%, rgba(11,15,22,.62) 62%, rgba(11,15,22,.76) 100%); }
+  #lockScreen.has-photo{ background-image:var(--lockScrim), var(--lockPhoto) !important; background-size:cover !important; background-position:center !important; background-repeat:no-repeat !important; --lockScrim:linear-gradient(180deg, rgba(11,15,22,.58) 0%, rgba(11,15,22,.38) 30%, rgba(11,15,22,.42) 62%, rgba(11,15,22,.60) 100%); }
   .pie-leg div{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .stats-section{ margin:0 20px 12px; }
   .st-seg{ display:flex; background:var(--card); border-radius:10px; padding:3px; box-shadow:var(--shadow); margin-bottom:10px; }
