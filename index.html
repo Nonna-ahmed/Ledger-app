@@ -594,6 +594,8 @@
   .lock-pad button{ width:72px; height:72px; padding:0; border-radius:50%; border:1px solid #4A5A73; background:rgba(255,255,255,.07); color:var(--paper); font-family:'JetBrains Mono',monospace; font-size:24px; cursor:pointer; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; }
   .lock-pad button:active{ background:var(--brass); color:var(--ink); }
   .lock-link{ background:none; border:none; color:var(--brass-soft); font-family:inherit; font-size:13px; margin-top:14px; cursor:pointer; padding:8px; display:block; width:100%; }
+  /* v66: optional photo behind the lock, chosen in Settings. Nothing else about the lock changes. */
+  #lockScreen.has-photo{ background-image:var(--lockScrim), var(--lockPhoto) !important; background-size:cover !important; background-position:center !important; background-repeat:no-repeat !important; --lockScrim:linear-gradient(180deg, rgba(11,15,22,.74) 0%, rgba(11,15,22,.60) 30%, rgba(11,15,22,.62) 62%, rgba(11,15,22,.76) 100%); }
   .pie-leg div{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .stats-section{ margin:0 20px 12px; }
   .st-seg{ display:flex; background:var(--card); border-radius:10px; padding:3px; box-shadow:var(--shadow); margin-bottom:10px; }
@@ -959,6 +961,8 @@
   <div class="set-row" style="display:block"><label data-i18n="qtManage">Quick templates</label><div id="qtList"></div></div>
   <div class="set-row"><label data-i18n="themeLabel">Appearance</label><select id="themeSel" class="cat-filter"><option value="auto" data-i18n="themeAuto">Auto (phone)</option><option value="light" data-i18n="themeLight">Light</option><option value="dark" data-i18n="themeDark">Dark</option></select></div>
   <div class="set-row"><label data-i18n="lockLabel">App lock (PIN)</label><button class="install-btn" id="pinBtn" type="button"></button></div>
+  <div class="set-row" id="lockBgRow"><label data-i18n="lockBgLabel">Lock background</label><span style="display:flex;gap:6px;align-items:center"><button class="install-btn" id="lockBgBtn" type="button"></button><button class="dep-toggle" id="lockBgClear" type="button" style="display:none"></button></span></div>
+  <input type="file" id="lockBgInput" accept="image/*" style="display:none">
   <div class="set-row" id="bioRow" style="display:none"><label data-i18n="lockBioLabel">Fingerprint / Face unlock</label><label class="switch"><input type="checkbox" id="bioToggle"><span class="slider"></span></label></div>
   <div class="set-row" id="installRow" style="display:none;">
     <label data-i18n="installApp">Install this app</label>
@@ -1223,7 +1227,7 @@ const translations = {
     appEyebrow: "The Ledger", appTitle: "Annual Spending",
     exportJson: "Export JSON", searchOpenLabel: "Search entries", searchTitle: "Search entries", searchPlaceholder: "Description, category or amount", searchHint: "Type a description, a category or an amount.", searchNone: "Nothing matches that.", searchCount: (n)=>`${n} ${n===1?'entry':'entries'}`, statsTipHint: "Touch a bar to see the date and amount", statsMonthly: "Monthly spending", driveTitle: "Google Drive backup", driveClientPlaceholder: "Google OAuth Client ID", driveBackup: "Back up now", driveRestore: "Restore", driveRestoreTitle: "Restore from Drive", driveRedirectLabel: "Redirect address to add in Google Cloud (tap to copy):", driveForget: "Forget Google connection", driveNoClient: "Paste your Google Client ID first", driveBackingUp: "Backing up to Drive…", driveDone: "Backup saved to Google Drive ✓", driveNoBackups: "No backups found in Drive yet.", driveSessionExpired: "Google session expired — tap again", driveError: (m)=>`Drive error: ${m}`, driveDenied: "Google sign-in was cancelled", driveLast: (d)=>`Last Drive backup: ${d}`, driveNever: "No Drive backup yet.", driveForgot: "Disconnected from Google", driveCopied: "Address copied", driveReminder: "It's been a week since your last Drive backup",
      navHome:"Home", navPlan:"Goals & Invest", navBills:"Bills", lcTitle:"Category limits (this period)", lcEdit:"Edit", lcSave:"Save", lcCopied:"Carried over from the last period — adjust and save", lcSavedMsg:"Limits saved", lcLeft:"left", lcOver:"over", lcNone:"no limit", qtManage:"Quick templates", qtAdded:"Added", qtSaved:"Template saved", qtNeed:"Fill description and amount first", qtEmpty:"No templates yet. Fill the add form and tap ⭐.", qtTip:"Save as quick template", themeLabel:"Appearance", themeAuto:"Auto (phone)", themeLight:"Light", themeDark:"Dark", navStats:"Stats", statsMonth:"Month", statsYear:"Year", statsTop:"Top categories", statsDaily:"Daily spending", statsEmpty:"No expenses in this period", navSettings:"Settings", otherCats:"Other",
-    lockEnter:"Enter PIN", lockSetTitle:"Choose a 4-digit PIN", lockConfirm:"Repeat the PIN", lockWrong:"Wrong PIN", lockMismatch:"PINs didn't match, try again", lockSaved:"Lock enabled", lockRemoved:"Lock removed", lockLabel:"App lock (PIN)", lockSet:"Set PIN", lockRemove:"Remove", lockBio:"Fingerprint / Face", lockBioLabel:"Fingerprint / Face unlock", lockRemoveTitle:"Enter PIN to remove the lock", bioFail:"Biometric setup failed", exportCsv: "Export CSV", importJson: "Import JSON", importTitle: "Import backup", importSummary: (e,i,g,c)=>`This file has ${e} expenses, ${i} bonuses, ${g} goals and ${c} deposits. Merge adds only what is missing. Replace deletes your current data first.`, importMerge: "Merge with current data", importReplace: "Replace everything", toastImportDone: (n,c)=>`Imported ${n} items`+(c?` · ${c} duplicate recurring cleaned`:""), toastImportFailed: "Not a valid Ledger backup file",
+    lockEnter:"Enter PIN", lockBgLabel:"Lock background", lockBgChoose:"Choose photo", lockBgChange:"Change photo", lockBgRemove:"Remove", lockBgSaved:"Lock background saved", lockBgFailed:"Couldn't read that photo, try another", lockSetTitle:"Choose a 4-digit PIN", lockConfirm:"Repeat the PIN", lockWrong:"Wrong PIN", lockMismatch:"PINs didn't match, try again", lockSaved:"Lock enabled", lockRemoved:"Lock removed", lockLabel:"App lock (PIN)", lockSet:"Set PIN", lockRemove:"Remove", lockBio:"Fingerprint / Face", lockBioLabel:"Fingerprint / Face unlock", lockRemoveTitle:"Enter PIN to remove the lock", bioFail:"Biometric setup failed", exportCsv: "Export CSV", importJson: "Import JSON", importTitle: "Import backup", importSummary: (e,i,g,c)=>`This file has ${e} expenses, ${i} bonuses, ${g} goals and ${c} deposits. Merge adds only what is missing. Replace deletes your current data first.`, importMerge: "Merge with current data", importReplace: "Replace everything", toastImportDone: (n,c)=>`Imported ${n} items`+(c?` · ${c} duplicate recurring cleaned`:""), toastImportFailed: "Not a valid Ledger backup file",
     monthlySalary: "Base salary (before any raise)", salaryChanges: "Salary changes (raises)", salaryFrom: "From", salaryHint: "Months before the first change keep the base salary.", toastSalarySaved: "Salary change saved", payday: "Payday (day of month)",
     notifications: "Notifications",
     notifNoteOk: "Payday, overspending, savings goal, and recurring bill reminders.",
@@ -1304,7 +1308,7 @@ const translations = {
     appEyebrow: "الدفتر", appTitle: "الإنفاق السنوي",
     exportJson: "تصدير JSON", searchOpenLabel: "ابحثي في القيود", searchTitle: "ابحثي في القيود", searchPlaceholder: "وصف أو فئة أو مبلغ", searchHint: "اكتبي وصف أو فئة أو مبلغ.", searchNone: "مفيش نتائج.", searchCount: (n)=>`${n} قيد`, statsTipHint: "المسي أي عمود عشان تشوفي التاريخ والمبلغ", statsMonthly: "الصرف الشهري", driveTitle: "نسخة احتياطية على Google Drive", driveClientPlaceholder: "Google OAuth Client ID", driveBackup: "نسخ احتياطي الآن", driveRestore: "استرجاع", driveRestoreTitle: "استرجاع من Drive", driveRedirectLabel: "العنوان اللي تضيفيه في Google Cloud (اضغطي للنسخ):", driveForget: "إلغاء الربط مع Google", driveNoClient: "الصقي الـ Client ID بتاع Google الأول", driveBackingUp: "جاري النسخ على Drive…", driveDone: "اتحفظت النسخة على Google Drive ✓", driveNoBackups: "مفيش نسخ على Drive لسه.", driveSessionExpired: "جلسة Google خلصت — اضغطي تاني", driveError: (m)=>`خطأ في Drive: ${m}`, driveDenied: "تم إلغاء تسجيل الدخول لـ Google", driveLast: (d)=>`آخر نسخة على Drive: ${d}`, driveNever: "مفيش نسخة على Drive لسه.", driveForgot: "تم فصل الربط مع Google", driveCopied: "تم نسخ العنوان", driveReminder: "عدّى أسبوع من آخر نسخة على Drive",
      navHome:"الرئيسية", navPlan:"الأهداف والاستثمار", navBills:"الفواتير", lcTitle:"حدود الفئات (الفترة الحالية)", lcEdit:"تعديل", lcSave:"حفظ", lcCopied:"منقولة من الفترة السابقة، عدّلها واحفظ", lcSavedMsg:"تم حفظ الحدود", lcLeft:"متبقي", lcOver:"زيادة", lcNone:"بدون حد", qtManage:"القوالب السريعة", qtAdded:"تمت إضافة", qtSaved:"تم حفظ القالب", qtNeed:"اكتب الوصف والمبلغ الأول", qtEmpty:"مفيش قوالب لسه. املا فورم الإضافة واضغط ⭐", qtTip:"احفظ كقالب سريع", themeLabel:"المظهر", themeAuto:"تلقائي (حسب الموبايل)", themeLight:"فاتح", themeDark:"داكن", navStats:"الإحصائيات", statsMonth:"شهري", statsYear:"سنوي", statsTop:"أعلى الفئات", statsDaily:"المصروف اليومي", statsEmpty:"مفيش مصروفات في الفترة دي", navSettings:"الإعدادات", otherCats:"أخرى",
-    lockEnter:"اكتب الرقم السري", lockSetTitle:"اختار رقم سري من 4 أرقام", lockConfirm:"اكتب الرقم تاني للتأكيد", lockWrong:"الرقم غلط", lockMismatch:"الرقمين مش زي بعض، جرب تاني", lockSaved:"تم تفعيل القفل", lockRemoved:"تم إلغاء القفل", lockLabel:"قفل التطبيق (PIN)", lockSet:"تفعيل", lockRemove:"إلغاء", lockBio:"بصمة / وجه", lockBioLabel:"الفتح بالبصمة / الوجه", lockRemoveTitle:"اكتب الرقم السري لإلغاء القفل", bioFail:"تعذر تفعيل البصمة", exportCsv: "تصدير CSV", importJson: "استيراد JSON", importTitle: "استيراد نسخة احتياطية", importSummary: (e,i,g,c)=>`الملف فيه ${e} مصروف و${i} مكافأة و${g} هدف و${c} إيداع. الدمج بيضيف الناقص بس، والاستبدال بيمسح بياناتك الحالية الأول.`, importMerge: "دمج مع البيانات الحالية", importReplace: "استبدال كل حاجة", toastImportDone: (n,c)=>`تم استيراد ${n} عنصر`+(c?` · تم حذف ${c} مصروف متكرر مكرر`:""), toastImportFailed: "الملف ده مش نسخة احتياطية صالحة",
+    lockEnter:"اكتب الرقم السري", lockBgLabel:"خلفية شاشة القفل", lockBgChoose:"اختاري صورة", lockBgChange:"تغيير الصورة", lockBgRemove:"حذف", lockBgSaved:"اتحفظت خلفية القفل", lockBgFailed:"مش قادرة أقرا الصورة دي، جرّبي غيرها", lockSetTitle:"اختار رقم سري من 4 أرقام", lockConfirm:"اكتب الرقم تاني للتأكيد", lockWrong:"الرقم غلط", lockMismatch:"الرقمين مش زي بعض، جرب تاني", lockSaved:"تم تفعيل القفل", lockRemoved:"تم إلغاء القفل", lockLabel:"قفل التطبيق (PIN)", lockSet:"تفعيل", lockRemove:"إلغاء", lockBio:"بصمة / وجه", lockBioLabel:"الفتح بالبصمة / الوجه", lockRemoveTitle:"اكتب الرقم السري لإلغاء القفل", bioFail:"تعذر تفعيل البصمة", exportCsv: "تصدير CSV", importJson: "استيراد JSON", importTitle: "استيراد نسخة احتياطية", importSummary: (e,i,g,c)=>`الملف فيه ${e} مصروف و${i} مكافأة و${g} هدف و${c} إيداع. الدمج بيضيف الناقص بس، والاستبدال بيمسح بياناتك الحالية الأول.`, importMerge: "دمج مع البيانات الحالية", importReplace: "استبدال كل حاجة", toastImportDone: (n,c)=>`تم استيراد ${n} عنصر`+(c?` · تم حذف ${c} مصروف متكرر مكرر`:""), toastImportFailed: "الملف ده مش نسخة احتياطية صالحة",
     monthlySalary: "الراتب الأساسي (قبل أي زيادة)", salaryChanges: "تغييرات المرتب (الزيادات)", salaryFrom: "من", salaryHint: "الشهور قبل أول تغيير بتفضل على الراتب الأساسي.", toastSalarySaved: "تم حفظ تغيير المرتب", payday: "يوم استلام الراتب (يوم الشهر)",
     notifications: "الإشعارات",
     notifNoteOk: "تذكيرات بموعد الراتب، وتجاوز الميزانية، وأهداف الادخار، والفواتير المتكررة.",
@@ -1597,6 +1601,7 @@ function applyLanguage(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
   populateCategoryOptions();
+  if(typeof lockBgRow === 'function') lockBgRow();
 }
 function populateCategoryOptions(){
   if(window.__lockRefresh) window.__lockRefresh();
@@ -4090,6 +4095,57 @@ function renderBadges(){
   refresh();
 })();
 
+/* ================= v66: lock background photo (device only) ================= */
+const LOCKBG_KEY = 'lockBg';
+function lockBgApply(url){
+  const s = document.getElementById('lockScreen'); if(!s) return;
+  if(url){ s.style.setProperty('--lockPhoto', 'url("'+url+'")'); s.classList.add('has-photo'); }
+  else { s.style.removeProperty('--lockPhoto'); s.classList.remove('has-photo'); }
+}
+function lockBgRow(){
+  const btn = document.getElementById('lockBgBtn'), clr = document.getElementById('lockBgClear'), s = document.getElementById('lockScreen');
+  if(!btn) return;
+  const has = !!(s && s.classList.contains('has-photo'));
+  btn.textContent = has ? t('lockBgChange') : t('lockBgChoose');
+  if(clr){ clr.style.display = has ? '' : 'none'; clr.textContent = t('lockBgRemove'); }
+}
+function shrinkLockPhoto(file, maxSide, q){
+  return new Promise((resolve, reject)=>{
+    const img = new Image(), fr = new FileReader();
+    fr.onload = ()=>{
+      img.onload = ()=>{
+        const k = Math.min(1, maxSide/Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width*k)); c.height = Math.max(1, Math.round(img.height*k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        try{ resolve(c.toDataURL('image/jpeg', q)); }catch(e){ reject(e); }
+      };
+      img.onerror = ()=>reject(new Error('decode'));
+      img.src = fr.result;
+    };
+    fr.onerror = ()=>reject(new Error('read'));
+    fr.readAsDataURL(file);
+  });
+}
+(async function lockBgInit(){
+  try{ const r = await LedgerDB.get(LOCKBG_KEY); if(r && r.value) lockBgApply(r.value); }catch(e){}
+  lockBgRow();
+})();
+document.getElementById('lockBgBtn').addEventListener('click', ()=>document.getElementById('lockBgInput').click());
+document.getElementById('lockBgInput').addEventListener('change', async (e)=>{
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  try{
+    const url = await shrinkLockPhoto(f, 1400, 0.82);
+    await LedgerDB.set(LOCKBG_KEY, url);
+    lockBgApply(url); lockBgRow(); showToast(t('lockBgSaved'));
+  }catch(err){ showToast(t('lockBgFailed')); }
+  e.target.value = '';
+});
+document.getElementById('lockBgClear').addEventListener('click', async ()=>{
+  try{ await LedgerDB.delete(LOCKBG_KEY); }catch(e){}
+  lockBgApply(null); lockBgRow();
+});
+
 /* ================= v24: Stats tab ================= */
 var ST = {mode:'month', p:null};
 const CAT_COLOR_MAP = {"Transport":"#4A5A73","Food/Groceries":"#3F6B4F","Utilities":"#C9A876","Phone/Internet":"#7FA3C7","Medical/Health":"#9B3B3B","Sport":"#4F9E96","Education":"#7A5C99","Debt Payment":"#3B4454","Entertainment":"#D98BA6","Clothing":"#B5836A","Cosmetics":"#C0509A","Sweets":"#E0A458","Charity":"#8DB580","Savings":"#1B2A44","Other":"#6B7280"};
@@ -4211,7 +4267,7 @@ function renderStats(){
   const add=(g,el)=>{ if(el) g.appendChild(el); };
   add(gMoney, rowOf(q('#salaryInput'))); add(gMoney, q('#salaryChangesList').closest('.sal-block')); add(gMoney, rowOf(q('#payDayInput')));
   add(gPers, rowOf(q('#openCatManager'))); add(gPers, q('#bonusSourcesInput').closest('.sal-block')); add(gPers, q('#quickItemsInput').closest('.sal-block')); add(gPers, q('#qtList').closest('.set-row')); add(gPers, rowOf(q('#themeSel')));
-  add(gSec, rowOf(q('#pinBtn'))); add(gSec, q('#bioRow')); add(gSec, rowOf(q('#notifToggle'))); add(gSec, q('#notifNote')); add(gSec, q('#installRow'));
+  add(gSec, rowOf(q('#pinBtn'))); add(gSec, q('#lockBgRow')); add(gSec, q('#bioRow')); add(gSec, rowOf(q('#notifToggle'))); add(gSec, q('#notifNote')); add(gSec, q('#installRow'));
   add(gBak, q('#driveBlock'));
   [gMoney,gPers,gSec,gBak].forEach(g=>box.appendChild(g));
   box.querySelectorAll('.sal-block').forEach(b=>{ const tt=b.querySelector(':scope > .sal-title'); if(!tt) return; b.classList.add('fold'); tt.addEventListener('click', ()=>b.classList.toggle('open')); });
