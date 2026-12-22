@@ -423,6 +423,7 @@
   .period-hero.over .ph-amt{ color:#C97B7B; }
   .ph-cap{ font-size:14px; color:#C9CFDB; }
   .ph-spent{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#C9CFDB; margin-top:6px; text-align:end; }
+  .ph-borrowed{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#C9A876; margin-top:3px; text-align:end; }
   .ph-bar{ height:8px; border-radius:4px; background:rgba(237,234,228,0.18); margin-top:8px; overflow:hidden; direction:ltr; }
   .ph-fill{ height:100%; border-radius:4px; background:#8FBC9B; transition:width .35s ease; }
   .ph-fill.warn{ background:#C9A876; } .ph-fill.over{ background:#C97B7B; }
@@ -1178,7 +1179,7 @@
       <b id="sheetRemaining" class="mono sh-big">—</b>
       <div class="sh-bar"><div class="sh-fill" id="sheetBar"></div></div>
       <div class="sh-row">
-        <div><span data-i18n="salaryBonus">Salary + bonus</span><b id="sheetBudget" class="mono">—</b></div>
+        <div><span id="sheetBudgetLab" data-i18n="salaryBonus">Salary + bonus</span><b id="sheetBudget" class="mono">—</b></div>
         <div><span data-i18n="carriedOver">Carried over</span><b id="sheetCarry" class="mono">—</b></div>
         <div><span data-i18n="spent">Spent</span><b id="sheetSpent" class="mono">—</b></div>
       </div>
@@ -1351,7 +1352,7 @@ const translations = {
     thisPayPeriod: "This pay period", egpLeftToSpend: "EGP left to spend", egpOverBudget: "EGP over budget", spentOf: (s,b)=>`spent ${s} of ${b}`, ofBudgetUsed: (p)=>`${p}% of this period's budget used`, leftAmt: (a)=>`EGP ${a} left`, overAmt: (a)=>`EGP ${a} over budget`, pctUsed: (p)=>`${p}% used`, budgetVaries: "Budget (varies per period)", ofBudgetWord: "of", monthNamesShort: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
     payPeriods: "Pay periods", foldRest: "Rest of the year", foldMore: (n,d)=>`${n} more pay period${n>1?'s':''} · to ${d}`, foldShow: "Show ▾", foldHide: "Hide ▴", trPlanTip: "Planned budget", stSpentDay: (d,n)=>`Spent this period · day ${d} of ${n}`, loading: "Loading ledger…",
     yearTotalSpent: "Year total spent",
-    annualBudget: "Annual budget", salaryPlusBonuses: "salary + bonuses",
+    annualBudget: "Annual budget", salaryPlusBonuses: "salary + bonuses", salaryPlusBonusesBorrowed: "salary + bonuses + borrowed", salaryBonusBorrowed: "Salary + bonus + borrowed", borrowedInBudget: (a)=>`includes ${a} borrowed`, rIncomeLineBorrowed: (s,b,br,c)=>`Salary ${s} + Bonuses ${b} + Borrowed ${br} + Carried over ${c}`,
     yearDeficit: "Year deficit", yearRemaining: "Year remaining",
     topCategory: "Top category (this period)",
     savingsGoals: "Savings goals", settingsTitle: "Settings",
@@ -1445,7 +1446,7 @@ const translations = {
     thisPayPeriod: "فترة الراتب الحالية", egpLeftToSpend: "جنيه فاضل للصرف", egpOverBudget: "جنيه زيادة عن الميزانية", spentOf: (s,b)=>`صرفتي ${s} من ${b}`, ofBudgetUsed: (p)=>`استخدمتي ${p}% من ميزانية الفترة دي`, leftAmt: (a)=>`فاضل ${a} جنيه`, overAmt: (a)=>`${a} جنيه زيادة عن الميزانية`, pctUsed: (p)=>`اتصرف ${p}%`, budgetVaries: "الميزانية (بتتغير كل فترة)", ofBudgetWord: "من", monthNamesShort: ["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"],
     payPeriods: "فترات الراتب", foldRest: "باقي السنة", foldMore: (n,d)=>`${n} فترات كمان · لحد ${d}`, foldShow: "اعرض ▾", foldHide: "اخفي ▴", trPlanTip: "الميزانية المخططة", stSpentDay: (d,n)=>`المصروف في الفترة دي · يوم ${d} من ${n}`, loading: "جاري تحميل الدفتر…",
     yearTotalSpent: "إجمالي الإنفاق السنوي",
-    annualBudget: "الميزانية السنوية", salaryPlusBonuses: "الراتب + المكافآت",
+    annualBudget: "الميزانية السنوية", salaryPlusBonuses: "الراتب + المكافآت", salaryPlusBonusesBorrowed: "الراتب + المكافآت + الاستلاف", salaryBonusBorrowed: "الراتب + المكافآت + استلاف", borrowedInBudget: (a)=>`شامل ${a} استلاف`, rIncomeLineBorrowed: (s,b,br,c)=>`مرتب ${s} + مكافآت ${b} + استلاف ${br} + مرحَّل ${c}`,
     yearDeficit: "عجز السنة", yearRemaining: "المتبقي من السنة",
     topCategory: "أعلى فئة إنفاق (هذه الفترة)",
     savingsGoals: "أهداف الادخار", settingsTitle: "الإعدادات",
@@ -1792,7 +1793,7 @@ function salaryFor(year, monthIdx){
   state.salaryChanges.forEach(c=>{ const k = c.year*12 + c.monthIdx; if(k<=key && k>best){ best=k; amt=c.amount; } });
   return amt;
 }
-function periodBaseBudget(year, monthIdx){ return salaryFor(year,monthIdx) + periodIncomeTotal(year,monthIdx); }
+function periodBaseBudget(year, monthIdx){ return salaryFor(year,monthIdx) + periodIncomeTotal(year,monthIdx) + borrowedInPeriod(year,monthIdx); }
 function firstDataPeriod(){
   const dates = state.expenses.map(e=>e.date).concat(state.incomes.map(e=>e.date));
   if(!dates.length) return null;
@@ -1843,6 +1844,7 @@ function completedPeriods(fy){
   for(let i=0;i<12;i++){ const q=fyPeriod(fy,i); if(q.year*12+q.monthIdx < f.year*12+f.monthIdx) continue; if(periodBounds(q.year,q.monthIdx).end<=tdy) out.push(q); }
   return out;
 }
+function yearBorrowed(){ let t2=0; for(let i=0;i<12;i++){ const p=fyPeriod(state.year,i); t2+=borrowedInPeriod(p.year,p.monthIdx); } return t2; }
 function yearPeriodsTotals(fy){ let spent=0,budget=0; for(let i=0;i<12;i++){ const p=fyPeriod(fy,i); spent+=periodExpenseTotal(p.year,p.monthIdx); budget+=periodBaseBudget(p.year,p.monthIdx); } return {spent,budget}; }
 function periodKey(year, monthIdx){ return year+'-'+monthIdx; }
 
@@ -2830,6 +2832,7 @@ function render(){
       <div class="ph-dates">${periodLabel(cur.year,cur.monthIdx)}</div>
       <div class="ph-main"><span class="ph-amt mono">${fmtShort(Math.abs(pLeft))}</span><span class="ph-cap">${over?t('egpOverBudget'):t('egpLeftToSpend')}</span></div>
       <div class="ph-spent">${t('spentOf', fmtShort(curSpent), fmtShort(curBudget))}</div>
+      ${borrowedInPeriod(cur.year,cur.monthIdx)>0 ? `<div class="ph-borrowed">${t('borrowedInBudget', fmtShort(borrowedInPeriod(cur.year,cur.monthIdx)))}</div>` : ''}
       ${curBudget>0 ? `<div class="ph-bar"><div class="ph-fill ${over?'over':(warn?'warn':'')}" style="width:${Math.min(pPct,100)}%"></div></div>
       <div class="ph-pct">${t('ofBudgetUsed', pPct)}</div>` : ''}`;
     hero.onclick = ()=> openPeriodSheet(cur.monthIdx);
@@ -2849,7 +2852,7 @@ function render(){
     <div class="sum-card">
       <div class="sum-label">${t('annualBudget')}</div>
       <div class="sum-value mono">${fmtWhole(yBudget)}</div>
-      <div class="sum-sub">${t('salaryPlusBonuses')}</div>
+      <div class="sum-sub">${t(yearBorrowed()>0?'salaryPlusBonusesBorrowed':'salaryPlusBonuses')}</div>
     </div>
     <div class="sum-card ${yRemain<0?'deficit':'surplus'}">
       <div class="sum-label">${yRemain<0?t('yearDeficit'):t('yearRemaining')}</div>
@@ -3324,13 +3327,15 @@ function openPeriodSheet(monthIdx, silent){
   const spent=entries.reduce((s,e)=>s+parseFloat(e.amount),0);
   const bonus=incomeEntries.reduce((s,e)=>s+parseFloat(e.amount),0);
   const carry=periodCarry(sy,monthIdx);
-  const budget=salaryFor(sy,monthIdx)+bonus;
+  const borrowedHere=borrowedInPeriod(sy,monthIdx);
+  const budget=salaryFor(sy,monthIdx)+bonus+borrowedHere;
   const remaining=budget+carry-spent;
 
   renderSheetLoans(sy, monthIdx);
   document.getElementById('sheetTitle').textContent=monthName(monthIdx)+' '+sy;
   document.getElementById('sheetRange').textContent=periodLabel(sy,monthIdx);
   document.getElementById('sheetBudget').textContent='EGP '+fmt(budget);
+  { const bl=document.getElementById('sheetBudgetLab'); if(bl) bl.textContent = borrowedHere>0 ? t('salaryBonusBorrowed') : t('salaryBonus'); }
   document.getElementById('sheetCarry').textContent='EGP '+fmt(carry);
   document.getElementById('sheetSpent').textContent='EGP '+fmt(spent);
   const remEl=document.getElementById('sheetRemaining'); remEl.textContent='EGP '+fmt(remaining); remEl.className='mono sh-big '+(remaining<0?'red':'green');
@@ -3571,8 +3576,9 @@ function buildReportData(year, monthIdx){
   const byCat = {}; entries.forEach(e=>{ byCat[e.category]=(byCat[e.category]||0)+parseFloat(e.amount); });
   const cats = Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([cat,amt])=>({cat, label:categoryName(cat), amt, color:catColor(cat), pct: spent>0 ? amt/spent*100 : 0}));
   const pp = prevPeriodOf(year,monthIdx);
-  return { year, monthIdx, title: monthName(monthIdx)+' '+year, range: periodLabel(year,monthIdx), salary, bonus, carry,
-    available: salary+bonus+carry, spent, remaining: salary+bonus+carry-spent, cats, entries, incomes, prevSpent: prevLikeForLike(year, monthIdx, periodElapsed(year, monthIdx).elapsed),
+  const borrowed = borrowedInPeriod(year,monthIdx);
+  return { year, monthIdx, title: monthName(monthIdx)+' '+year, range: periodLabel(year,monthIdx), salary, bonus, borrowed, carry,
+    available: salary+bonus+borrowed+carry, spent, remaining: salary+bonus+borrowed+carry-spent, cats, entries, incomes, prevSpent: prevLikeForLike(year, monthIdx, periodElapsed(year, monthIdx).elapsed),
     loans: { borrowed: borrowedInPeriod(year,monthIdx), repaid: repaidInPeriod(year,monthIdx), outstanding: outstandingAt(periodEndStr(year,monthIdx)), upcoming: openLoansList().filter(l=>l.dueDate).slice(0,3).map(l=>({lender:l.lender, due:l.dueDate, amount:loanBalance(l)})) } };
 }
 const PIE_COLORS=['#1B2A44','#A87B3F','#3F6B4F','#9B3B3B','#4A5A73','#C9A876','#7A5C99'];
@@ -3615,7 +3621,7 @@ function reportHtml(d){
     ${card('rc-spent', t('spent'), d.spent)}
     ${card('rc-rem', t('rRemaining'), d.remaining)}
   </div>
-  <div class="r-line">${escapeHtml(t('rIncomeLine', fmt(d.salary), fmt(d.bonus), fmt(d.carry)))}</div>
+  <div class="r-line">${escapeHtml(d.borrowed>0 ? t('rIncomeLineBorrowed', fmt(d.salary), fmt(d.bonus), fmt(d.borrowed), fmt(d.carry)) : t('rIncomeLine', fmt(d.salary), fmt(d.bonus), fmt(d.carry)))}</div>
   <div class="r-line">${vsHtml}</div>
   ${(d.loans && (d.loans.borrowed>0 || d.loans.repaid>0 || d.loans.outstanding>0)) ? `<h3>${escapeHtml(t('rLoansTitle'))}</h3>
   <div class="r-line">${escapeHtml(t('rLoansLine', fmt(d.loans.outstanding), fmt(d.loans.borrowed), fmt(d.loans.repaid)))}</div>
