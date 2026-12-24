@@ -2,7 +2,7 @@
 // Strategy: Cache First for all static assets (app shell, icons, fonts).
 // Falls back to network, and caches whatever comes back for next time.
 
-const CACHE_VERSION = 'ledger-v68';
+const CACHE_VERSION = 'ledger-v69';
 const APP_SHELL = [
   './',
   './index.html',
@@ -35,6 +35,14 @@ self.addEventListener('activate', (event) => {
 // Cache-first for everything, including cross-origin font requests.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  // Only the app itself and Google Fonts are cached. Everything else (Google Drive API,
+  // Google sign-in, ...) must always go to the network so it is never served stale and
+  // private data such as backups is never stored in the cache.
+  const url = new URL(event.request.url);
+  const sameOrigin = url.origin === self.location.origin;
+  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (!sameOrigin && !isFont) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
